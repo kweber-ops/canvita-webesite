@@ -1,6 +1,5 @@
 ---
 import { Award, HeartHandshake, ShieldCheck } from '@lucide/astro';
-import Photo from './Photo.astro';
 import { useTranslations, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -19,53 +18,41 @@ const icons = {
 
 <section id="about" class="relative overflow-hidden bg-cream-100 py-20 sm:py-24 lg:py-28">
   <div aria-hidden="true" class="pointer-events-none absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full glow-rose"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -top-32 -left-40 h-[24rem] w-[24rem] rounded-full glow-navy"></div>
 
-  <div class="container-page relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-    <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal>
-      <div aria-hidden="true" class="absolute -inset-3 -rotate-2 rounded-[2.75rem] bg-linear-to-tr from-navy-200/60 to-rose-200/60"></div>
-      <Photo
-        slot="about"
-        lang={lang}
-        class="aspect-[4/5] rounded-[2.5rem] shadow-lift ring-1 ring-white/60 sm:aspect-[5/5] lg:aspect-[4/5]"
-        sizes="(min-width: 1024px) 34rem, (min-width: 640px) 28rem, 92vw"
-        widths={[400, 560, 720, 900, 1100]}
-      />
+  <div class="container-page relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div data-reveal>
+      <p class="eyebrow">{t.about.eyebrow}</p>
+      <h2 class="heading-lg mt-4">{t.about.title}</h2>
+      <p class="lead mt-5">{t.about.text}</p>
     </div>
 
-    <div>
-      <div data-reveal>
-        <p class="eyebrow">{t.about.eyebrow}</p>
-        <h2 class="heading-lg mt-4">{t.about.title}</h2>
-        <p class="lead mt-5">{t.about.text}</p>
-      </div>
-
-      <ul role="list" class="mt-10 space-y-4">
-        {
-          t.about.values.map((value, index) => {
-            const Icon = icons[value.id as keyof typeof icons] ?? Award;
-            return (
-              <li
-                class="flex items-start gap-4 rounded-3xl bg-white/80 p-5 shadow-soft ring-1 ring-navy-900/5"
-                data-reveal
-                style={`--reveal-delay: ${index * 90}ms`}
+    <ul role="list" class="space-y-4">
+      {
+        t.about.values.map((value, index) => {
+          const Icon = icons[value.id as keyof typeof icons] ?? Award;
+          return (
+            <li
+              class="flex items-start gap-4 rounded-3xl bg-white/80 p-5 shadow-soft ring-1 ring-navy-900/5 sm:p-6"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
+              <span
+                class:list={[
+                  'icon-badge h-12 w-12',
+                  index === 1 ? 'bg-rose-50 text-rose-600' : 'bg-navy-50 text-navy-700',
+                ]}
               >
-                <span
-                  class:list={[
-                    'icon-badge h-12 w-12',
-                    index === 1 ? 'bg-rose-50 text-rose-600' : 'bg-navy-50 text-navy-700',
-                  ]}
-                >
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 class="text-lg font-semibold">{value.title}</h3>
-                  <p class="mt-1">{value.text}</p>
-                </div>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </div>
+                <Icon size={24} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="text-lg font-semibold">{value.title}</h3>
+                <p class="mt-1">{value.text}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
   </div>
 </section>

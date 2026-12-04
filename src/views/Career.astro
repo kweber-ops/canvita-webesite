@@ -1,7 +1,6 @@
 ---
 import { Phone } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Photo from '../components/Photo.astro';
 import ApplicationForm from '../components/ApplicationForm.astro';
 import { site } from '../config/site';
 import { useTranslations, type Lang } from '../i18n/utils';
@@ -20,48 +19,39 @@ const c = t.career;
     <div aria-hidden="true" class="pointer-events-none absolute inset-0">
       <div class="absolute -top-28 -right-24 h-[28rem] w-[28rem] rounded-full glow-rose"></div>
       <div class="absolute top-1/2 -left-40 h-[24rem] w-[24rem] rounded-full glow-navy"></div>
+      <div
+        class="dot-pattern absolute inset-0 opacity-70"
+        style="mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 60%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 60%);"
+      >
+      </div>
     </div>
 
     <div class="container-page relative">
-      <div class="max-w-2xl">
+      <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">{c.eyebrow}</p>
-        <h1 class="heading-xl mt-4">{c.title}</h1>
-        <p class="lead mt-5">{c.lead}</p>
+        <h1 class="heading-xl mt-4 text-balance">{c.title}</h1>
+        <p class="lead mt-5 text-balance">{c.lead}</p>
+
+        <a
+          href={site.phone.href}
+          class="mt-8 inline-flex items-center gap-3 rounded-full bg-white py-2 pr-6 pl-2 text-left shadow-soft ring-1 ring-navy-900/5 transition hover:-translate-y-0.5 hover:shadow-lift"
+        >
+          <span class="icon-badge h-11 w-11 rounded-full bg-navy-700 text-white">
+            <Phone size={20} aria-hidden="true" />
+          </span>
+          <span class="leading-tight">
+            <span class="block text-sm text-muted">{c.questions}</span>
+            <span class="block text-lg font-semibold text-ink">{site.phone.display}</span>
+          </span>
+        </a>
       </div>
 
-      <div class="mt-12 grid items-start gap-8 lg:mt-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
-        <div class="flex flex-col gap-6 lg:sticky lg:top-28">
-          <Photo
-            slot="career"
-            lang={lang}
-            priority
-            class="hidden aspect-[4/5] rounded-[2.5rem] shadow-lift ring-1 ring-white/60 sm:block sm:aspect-[16/10] lg:aspect-[4/5]"
-            sizes="(min-width: 1024px) 26rem, 92vw"
-            widths={[400, 560, 720, 900]}
-          />
-          <a
-            href={site.phone.href}
-            class="group flex items-center gap-4 rounded-3xl bg-navy-700 p-5 text-white shadow-lift transition hover:-translate-y-0.5"
-          >
-            <span class="icon-badge h-12 w-12 bg-white text-rose-600">
-              <Phone size={22} aria-hidden="true" />
-            </span>
-            <span>
-              <span class="block text-sm text-navy-100">{c.questions}</span>
-              <span class="font-display block text-2xl font-semibold" style="font-variation-settings: 'SOFT' 100">
-                {site.phone.display}
-              </span>
-            </span>
-          </a>
-        </div>
-
-        <div class="card p-6 sm:p-8 lg:p-10">
-          <h2 class="font-display text-[1.75rem] leading-tight font-semibold" style="font-variation-settings: 'SOFT' 100">
-            {c.formTitle}
-          </h2>
-          <div class="mt-8">
-            <ApplicationForm lang={lang} />
-          </div>
+      <div class="card mx-auto mt-12 max-w-3xl p-6 sm:p-8 lg:mt-14 lg:p-10">
+        <h2 class="font-display text-[1.75rem] leading-tight font-semibold" style="font-variation-settings: 'SOFT' 100">
+          {c.formTitle}
+        </h2>
+        <div class="mt-8">
+          <ApplicationForm lang={lang} />
         </div>
       </div>
     </div>

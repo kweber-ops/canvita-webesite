@@ -43,7 +43,6 @@ npm run preview
 | Telefon, Fax, E-Mail, Adresse, Impressumsdaten, Social Media | `src/config/site.ts`                                  |
 | Texte auf Deutsch                                          | `src/i18n/de.ts`                                         |
 | Texte auf Englisch / Türkisch                              | `src/i18n/en.ts`, `src/i18n/tr.ts`                       |
-| Fotos                                                      | `src/assets/images/` (siehe unten)                       |
 | Impressum, Datenschutz                                     | `src/pages/impressum.astro`, `src/pages/datenschutz.astro` |
 | Farben, Schriften, Abstände                                | `src/styles/global.css`                                  |
 
@@ -51,16 +50,11 @@ npm run preview
 
 **Social Media:** In `src/config/site.ts` unter `social` die echten Profil-Adressen eintragen. Leere Einträge werden nicht angezeigt.
 
-## Fotos austauschen
+## Gestaltung ohne Fotos
 
-Es gibt drei Foto-Plätze: `hero` (Startseite oben), `about` (Über uns) und `career` (Karriere).
-Liegt in `src/assets/images/` eine Datei mit diesem Namen (z. B. `hero.jpg`, `about.webp`, `career.png`), wird sie automatisch verwendet, verkleinert und als AVIF/WebP ausgeliefert. Fehlt die Datei, zeigt die Seite eine Illustration mit dem Canvita-Logo.
+Wie das Original kommt die Seite ohne Fotos aus. Für die Bildsprache sorgen das Logo-Zeichen (Herz mit Haus), ein dezentes Pflegekreuz im Hero und Icons von Lucide. Beide Hero-Elemente schlagen langsam wie ein Herz; bei „Bewegung reduzieren“ im Betriebssystem stehen sie still.
 
-1. Foto in `src/assets/images/` ablegen (Hochformat, mindestens 1200 px breit).
-2. In `src/assets/images/index.ts` den Alternativtext (alt) in allen drei Sprachen und bei Bedarf den Bildausschnitt (`position`) anpassen.
-3. Bei Stockfotos Quelle und Lizenz in `src/assets/images/CREDITS.md` eintragen.
-
-Echte Fotos vom eigenen Team wirken am persönlichsten. Stockfotos zeigen Models und dürfen nie als „unser Team“ beschriftet werden.
+Sollen später echte Teamfotos dazukommen, ist das jederzeit möglich. Echte Fotos vom eigenen Team wirken am persönlichsten, Stockfotos dürfen nie als „unser Team“ beschriftet werden.
 
 ## Netlify einrichten
 
