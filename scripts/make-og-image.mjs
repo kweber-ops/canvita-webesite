@@ -1,18 +1,22 @@
 /**
- * Erzeugt das Open-Graph-Bild public/og-image.jpg (1200 × 630) für Link-Vorschauen
- * (WhatsApp, Facebook, LinkedIn, Messenger …).
+ * Erzeugt die Open-Graph-Bilder (1200 × 630) für Link-Vorschauen (WhatsApp, Facebook, LinkedIn, Messenger …):
+ * public/og-image.jpg (Deutsch), public/og-image-en.jpg und public/og-image-tr.jpg.
  *
  *   npm run og-image
  *
  * Eine HTML-Seite wird mit Playwright/Chromium gerendert und als JPEG gespeichert.
  * Schriften und Logo werden als Data-URI eingebettet – es werden keine Netzwerkzugriffe benötigt.
- * Telefonnummer, Claim, Ort und Domain kommen aus src/config/site.ts.
+ * Claim und Zeile darüber kommen aus den Sprachdateien (src/i18n), Telefonnummer und Domain aus src/config/site.ts.
  */
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { site } from '../src/config/site.ts';
+import { latin, latinExt, turkish } from '../src/config/font-ranges.mjs';
+import { de } from '../src/i18n/de.ts';
+import { en } from '../src/i18n/en.ts';
+import { tr } from '../src/i18n/tr.ts';
 
 // Playwright ist keine Projekt-Abhängigkeit: require() findet auch eine globale Installation (NODE_PATH)
 let chromium;
@@ -24,7 +28,6 @@ try {
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'public/og-image.jpg');
 const WIDTH = 1200;
 const HEIGHT = 630;
 
@@ -33,35 +36,72 @@ async function dataUri(path, mime) {
   return `data:${mime};base64,${(await readFile(join(root, path))).toString('base64')}`;
 }
 
-const fonts = 'node_modules/@fontsource-variable';
-const cormorantNormal = await dataUri(`${fonts}/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2`, 'font/woff2');
-const cormorantItalic = await dataUri(`${fonts}/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2`, 'font/woff2');
-const inter = await dataUri(`${fonts}/inter/files/inter-latin-wght-normal.woff2`, 'font/woff2');
+// Dieselben Schriftdateien und Unicode-Bereiche wie auf der Website (astro.config.mjs) –
+// inklusive der türkischen Sonderzeichen, z. B. „İ“ in Großbuchstaben
+const fontsource = 'node_modules/@fontsource-variable';
+const fontFiles = [
+  ['Inter', 'normal', '100 900', `${fontsource}/inter/files/inter-latin-wght-normal.woff2`, latin],
+  ['Inter', 'normal', '100 900', `${fontsource}/inter/files/inter-latin-ext-wght-normal.woff2`, latinExt],
+  ['Inter', 'normal', '100 900', 'src/assets/fonts/inter-tr-wght-normal.woff2', turkish],
+  ['Cormorant Garamond', 'normal', '300 700', `${fontsource}/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2`, latin],
+  ['Cormorant Garamond', 'normal', '300 700', `${fontsource}/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-normal.woff2`, latinExt],
+  ['Cormorant Garamond', 'normal', '300 700', 'src/assets/fonts/cormorant-garamond-tr-wght-normal.woff2', turkish],
+  ['Cormorant Garamond', 'italic', '300 700', `${fontsource}/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2`, latin],
+  ['Cormorant Garamond', 'italic', '300 700', `${fontsource}/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-italic.woff2`, latinExt],
+  ['Cormorant Garamond', 'italic', '300 700', 'src/assets/fonts/cormorant-garamond-tr-wght-italic.woff2', turkish],
+];
+const fontFaces = (
+  await Promise.all(
+    fontFiles.map(
+      async ([family, style, weight, path, range]) =>
+        `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: ${weight}; src: url(${await dataUri(path, 'font/woff2')}) format('woff2'); unicode-range: ${range}; }`,
+    ),
+  )
+).join('\n  ');
 const logo = await dataUri('src/assets/brand/canvita-logo.png', 'image/png');
 const mark = await dataUri('src/assets/brand/canvita-mark.png', 'image/png');
 
 /** Einfaches HTML-Escaping für Texte aus der Konfiguration. */
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// „Pflege mit Herz und Vertrauen“ → zweiter Teil kursiv und in Rosé
-const claimMatch = site.claim.match(/^(.*?\bmit)\s+(.+)$/);
-const headline = claimMatch
-  ? `${esc(claimMatch[1])}<br><em>${esc(claimMatch[2])}</em>`
-  : esc(site.claim);
+/**
+ * Zeilenumbruch (\n) und kursiver Teil (*…*) des Claims je Sprache.
+ * Passt der Text nicht mehr zum Claim in der Sprachdatei, wird der Claim schlicht gesetzt.
+ */
+const headlines = {
+  de: 'Pflege mit\n*Herz und Vertrauen*',
+  en: 'Care with\n*heart and trust*',
+  tr: '*Sevgi ve güvenle*\nbakım',
+};
+const languages = [
+  { lang: 'de', t: de, file: 'public/og-image.jpg' },
+  { lang: 'en', t: en, file: 'public/og-image-en.jpg' },
+  { lang: 'tr', t: tr, file: 'public/og-image-tr.jpg' },
+];
+
+function headlineHtml(lang, claim) {
+  const layout = headlines[lang];
+  if (!layout || layout.replace(/\*/g, '').replace(/\n/g, ' ') !== claim) {
+    console.warn(`Hinweis (${lang}): Claim „${claim}“ passt nicht zur Vorlage im Skript – wird ohne Kursivteil gesetzt.`);
+    return esc(claim);
+  }
+  return esc(layout)
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+}
+
 const domain = new URL(site.url).hostname.replace(/^www\./, '');
 
 // Gleiches Pflegekreuz wie im Hero (rosa, abgerundet – bewusst kein Rotkreuz-Emblem)
 const crossPath =
   'M10.5 2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v8.5H28a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-8.5V28a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8.5H2a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h8.5z';
 
-const html = /* html */ `<!doctype html>
-<html lang="de">
+const page = ({ lang, t }) => /* html */ `<!doctype html>
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; src: url(${cormorantNormal}) format('woff2'); }
-  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; src: url(${cormorantItalic}) format('woff2'); }
-  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; src: url(${inter}) format('woff2'); }
+  ${fontFaces}
 
   * { box-sizing: border-box; }
   html, body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
@@ -131,8 +171,8 @@ const html = /* html */ `<!doctype html>
 
   <main class="content">
     <img class="logo" src="${logo}" alt="Canvita">
-    <p class="eyebrow">Ambulanter Pflegedienst in ${esc(site.address.city)}</p>
-    <h1>${headline}</h1>
+    <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
+    <h1>${headlineHtml(lang, t.hero.claim)}</h1>
     <div class="row">
       <span class="phone">${esc(site.phone.display)}</span>
       <span class="sep" aria-hidden="true"></span>
@@ -144,34 +184,38 @@ const html = /* html */ `<!doctype html>
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
-  await page.setContent(html, { waitUntil: 'load' });
-  // Alle Schriften laden und warten, bis sie bereit sind – sonst landet die Fallback-Schrift im Bild
-  const loaded = await page.evaluate(async () => {
-    await Promise.all([...document.fonts].map((f) => f.load()));
-    await document.fonts.ready;
-    return [...document.fonts].map((f) => `${f.family} ${f.style}: ${f.status}`);
-  });
-  const failed = loaded.filter((l) => !l.endsWith('loaded'));
-  if (failed.length) throw new Error(`Schriften nicht geladen: ${failed.join(', ')}`);
+  const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
+  for (const language of languages) {
+    await tab.setContent(page(language), { waitUntil: 'load' });
+    // Alle Schriften laden und warten, bis sie bereit sind – sonst landet die Fallback-Schrift im Bild
+    const loaded = await tab.evaluate(async () => {
+      await Promise.all([...document.fonts].map((f) => f.load()));
+      await document.fonts.ready;
+      return [...document.fonts].map((f) => `${f.family} ${f.style} ${f.unicodeRange}: ${f.status}`);
+    });
+    const failed = loaded.filter((l) => !l.endsWith('loaded'));
+    if (failed.length) throw new Error(`Schriften nicht geladen: ${failed.join(', ')}`);
 
-  // Sicherheitsprüfung: nichts darf über den Bildrand hinauslaufen oder Kreuz/Medaillon berühren
-  const overflow = await page.evaluate(() => {
-    const deco = [...document.querySelectorAll('.cross, .medallion')].map((el) => el.getBoundingClientRect());
-    const hits = (r) => deco.some((d) => r.left < d.right + 24 && d.left - 24 < r.right && r.top < d.bottom && d.top < r.bottom);
-    return [...document.querySelectorAll('.content *')]
-      .filter((el) => {
-        const r = el.getBoundingClientRect();
-        return r.right > window.innerWidth - 60 || r.bottom > window.innerHeight - 40 || hits(r);
-      })
-      .map((el) => el.className || el.tagName);
-  });
-  if (overflow.length) console.warn(`Warnung: Elemente nahe am Rand oder an der Dekoration: ${overflow.join(', ')}`);
+    // Sicherheitsprüfung: nichts darf über den Bildrand hinauslaufen oder Kreuz/Medaillon berühren
+    const overflow = await tab.evaluate(() => {
+      const deco = [...document.querySelectorAll('.cross, .medallion')].map((el) => el.getBoundingClientRect());
+      const hits = (r) => deco.some((d) => r.left < d.right + 24 && d.left - 24 < r.right && r.top < d.bottom && d.top < r.bottom);
+      return [...document.querySelectorAll('.content *')]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.right > window.innerWidth - 60 || r.bottom > window.innerHeight - 40 || hits(r);
+        })
+        .map((el) => el.className || el.tagName);
+    });
+    if (overflow.length) {
+      console.warn(`Warnung (${language.lang}): Elemente nahe am Rand oder an der Dekoration: ${overflow.join(', ')}`);
+    }
 
-  await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
+    const out = join(root, language.file);
+    await tab.screenshot({ path: out, type: 'jpeg', quality: 88 });
+    const { size } = await stat(out);
+    console.log(`${relative(root, out)}  ${(size / 1024).toFixed(1)} KB`);
+  }
 } finally {
   await browser.close();
 }
-
-const { size } = await stat(out);
-console.log(`${relative(root, out)}  ${(size / 1024).toFixed(1)} KB`);

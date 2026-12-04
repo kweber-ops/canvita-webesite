@@ -6,14 +6,14 @@ export const tr: Dictionary = {
     htmlLang: 'tr',
     ogLocale: 'tr_TR',
     home: {
-      title: 'Pflegedienst Canvita – Krefeld\'de sevgiyle evde bakım',
+      title: 'Pflegedienst Canvita – Krefeld’de sevgiyle evde bakım',
       description:
-        'Krefeld\'de evde bakım hizmeti: temel bakım, tıbbi bakım, vekâleten bakım ve danışmanlık – şefkatli, güvenilir ve 7/24 ulaşılabilir.',
+        'Krefeld’de evde bakım hizmeti: temel bakım, tıbbi bakım, vekâleten bakım ve danışmanlık – şefkatli, güvenilir ve 7/24 ulaşılabilir.',
     },
     career: {
       title: 'Kariyer – Pflegedienst Canvita, Krefeld',
       description:
-        'Krefeld\'deki bakım ekibimize katılın. Bakım uzmanı, bakım yardımcısı, ev hizmetleri veya idari işler için kolayca online başvurun.',
+        'Krefeld’deki bakım ekibimize katılın. Bakım uzmanı, bakım yardımcısı, ev hizmetleri veya idari işler için kolayca online başvurun.',
     },
     thanks: {
       title: 'Teşekkürler – Pflegedienst Canvita',
@@ -33,23 +33,23 @@ export const tr: Dictionary = {
     external: 'yeni sekmede açılır',
     required: 'Zorunlu alan',
     pauseAnimation: 'Animasyonu durdurun',
+    resumeAnimation: 'Animasyonu sürdürün',
   },
 
   nav: {
     home: 'Ana sayfa',
     services: 'Hizmetler',
     about: 'Hakkımızda',
-    vision: 'Vizyon & Misyon',
+    vision: 'Vizyon ve misyon',
     contact: 'İletişim',
     career: 'Kariyer',
-    languageLabel: 'Sprache / Language / Dil',
   },
 
   hero: {
-    eyebrow: 'Krefeld\'de evde bakım hizmeti',
+    eyebrow: 'Krefeld’de evde bakım hizmeti',
     /** Text zwischen *Sternchen* wird farbig hervorgehoben. */
     title: '*Sevdikleriniz* için profesyonel bakım ve destek',
-    lead: 'Evinizde emin ellerde – şefkatli, güvenilir ve 7/24 ulaşılabilir.',
+    lead: 'Evinizde emin ellerde – şefkatli, güvenilir ve size özel.',
     ctaPrimary: 'Danışmanlık alın',
     badges: ['7/24 ulaşılabilir', 'Diplomalı bakım uzmanları', 'Evinizde danışmanlık'],
     claim: 'Sevgi ve güvenle bakım',
@@ -156,8 +156,8 @@ export const tr: Dictionary = {
   },
 
   about: {
-    title: 'Sevgi dolu, profesyonel bakım',
-    text: 'Canvita, Krefeld\'deki evde bakım hizmetinizdir. Nitelikli ekibimiz insanlara şefkatli ve güvenilir biçimde eşlik eder – kendi evinde onurlu bir yaşam için.',
+    title: 'Hep yakınınızda',
+    text: 'Canvita, Krefeld’deki evde bakım hizmetinizdir. Nitelikli ekibimiz insanlara şefkatli ve güvenilir biçimde eşlik eder – kendi evinde onurlu bir yaşam için.',
     values: [
       {
         id: 'qualitaet',
@@ -178,7 +178,7 @@ export const tr: Dictionary = {
   },
 
   vision: {
-    title: 'Onurlu bir yaşam için değerlerimiz',
+    title: 'Bizim için önemli olan',
     vision: {
       title: 'Vizyonumuz',
       text: 'Her insanın, alıştığı ortamda onurlu ve bağımsız bir yaşama hakkı vardır – mümkün olduğunca uzun süre.',
@@ -202,9 +202,9 @@ export const tr: Dictionary = {
     map: {
       title: 'Konum',
       consent:
-        'Haritayı göstermek için OpenStreetMap\'ten veri yüklenir. Bu sırada IP adresiniz OpenStreetMap\'e iletilir.',
+        'Haritayı göstermek için OpenStreetMap’ten veri yüklenir. Bu sırada IP adresiniz OpenStreetMap’e iletilir.',
       load: 'Haritayı yükleyin',
-      loading: 'Harita yükleniyor …',
+      loading: 'Harita yükleniyor…',
       error: 'Harita yüklenemedi.',
       markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
       zoomIn: 'Yakınlaştırın',
@@ -229,7 +229,7 @@ export const tr: Dictionary = {
     privacyAfter: ' okudum ve bilgilerimin işlenmesini kabul ediyorum.',
     requiredNote: 'Zorunlu alanlar * ile işaretlidir.',
     submit: 'Mesajı gönderin',
-    sending: 'Gönderiliyor …',
+    sending: 'Gönderiliyor…',
     successTitle: 'Teşekkürler!',
     successText: 'Mesajınız bize ulaştı. 24 saat içinde size dönüş yaparız.',
     errorText: 'Mesajınız maalesef gönderilemedi. Lütfen tekrar deneyin veya bizi arayın:',
@@ -245,8 +245,8 @@ export const tr: Dictionary = {
   },
 
   career: {
-    eyebrow: 'Kariyer',
-    title: 'Canvita\'da kariyer',
+    eyebrow: 'Ekibimizi büyütüyoruz',
+    title: 'Canvita’da kariyer',
     lead: 'Ekibimize katılın – insanlara onurlu bir yaşam sunmamıza yardımcı olun.',
     formTitle: 'Başvurunuz',
     questions: 'Sorunuz mu var? Bizi arayın:',
@@ -256,7 +256,7 @@ export const tr: Dictionary = {
     lastNamePlaceholder: 'Soyadınız',
     phonePlaceholder: '+49 …',
     position: 'Alan / Pozisyon',
-    positionPlaceholder: 'Lütfen seçin …',
+    positionPlaceholder: 'Lütfen seçin…',
     /** value = Wert in der E-Mail (immer Deutsch), label = Anzeige */
     positions: [
       { value: 'Pflegekraft', label: 'Bakım uzmanı' },
@@ -272,7 +272,7 @@ export const tr: Dictionary = {
     cvHint: 'PDF, maks. 5 MB',
     cvRemove: 'Dosyayı kaldırın',
     message: 'Mesaj',
-    messagePlaceholder: 'Bize kısaca kendinizden bahsedin …',
+    messagePlaceholder: 'Bize kısaca kendinizden bahsedin…',
     submit: 'Başvuruyu gönderin',
     successTitle: 'Başvurunuz için teşekkürler!',
     successText: 'Belgelerinizi aldık, en kısa sürede size dönüş yapacağız.',
@@ -285,12 +285,13 @@ export const tr: Dictionary = {
   },
 
   footer: {
-    text: 'Krefeld\'deki evde bakım hizmetiniz – şefkatli, güvenilir ve 7/24 ulaşılabilir.',
+    text: 'Krefeld’deki evde bakım hizmetiniz.',
     quickLinks: 'Hızlı erişim',
     services: 'Hizmetler',
     contact: 'İletişim',
     imprint: 'Künye',
     privacy: 'Gizlilik',
+    germanOnly: ' (Almanca)',
     rights: 'Tüm hakları saklıdır.',
     social: 'Bizi takip edin',
   },

@@ -1,6 +1,7 @@
 import { de, type Dictionary } from './de';
 import { en } from './en';
 import { tr } from './tr';
+import { typesetDeep } from './typography';
 
 /** Sprachnamen immer in der jeweiligen Sprache selbst. */
 export const languages = {
@@ -16,7 +17,8 @@ export const langs = Object.keys(languages) as Lang[];
 /** Sprachen mit eigenem URL-Präfix (/en/, /tr/). Deutsch liegt ohne Präfix auf /. */
 export const prefixedLangs = langs.filter((l) => l !== defaultLang);
 
-const dictionaries: Record<Lang, Dictionary> = { de, en, tr };
+/** Wörterbücher mit Feinsatz (geschützte Leerzeichen, siehe typography.ts) */
+const dictionaries: Record<Lang, Dictionary> = { de: typesetDeep(de), en: typesetDeep(en), tr: typesetDeep(tr) };
 
 export function isLang(value: unknown): value is Lang {
   return typeof value === 'string' && value in languages;

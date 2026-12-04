@@ -48,6 +48,8 @@ npm run preview
 
 **Texte:** `de.ts` ist die Vorlage. `en.ts` und `tr.ts` müssen genau dieselbe Struktur haben; fehlt dort ein Text, bricht der Build mit einer Fehlermeldung ab. Text zwischen `*Sternchen*` in der Hero-Überschrift wird farbig hervorgehoben.
 
+**Typografie:** In den Sprachdateien einfach normale Leerzeichen schreiben. `src/i18n/typography.ts` setzt beim Build automatisch geschützte Leerzeichen, damit nichts unschön umbricht: vor „–“ und „…“, nach „§“ und „Abs.“, zwischen Zahl und Wort („24 Stunden“) und in „SGB XI“. Sehr lange Wörter in Überschriften dürfen eine weiche Trennstelle enthalten, z. B. `'Behandlungs\u00adpflege'`; der Trennstrich erscheint nur, wenn das Wort am Zeilenende wirklich getrennt wird.
+
 **Social Media:** In `src/config/site.ts` unter `social` die echten Profil-Adressen eintragen. Leere Einträge werden nicht angezeigt.
 
 ## Gestaltung
@@ -57,7 +59,7 @@ Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fl
 **Hero:** Links hinter der Überschrift pulsiert ein rosa Pflegekreuz, rechts etwas tiefer das Logo im runden Medaillon. Der Herzschlag stammt aus dem „Heartbeat Effect Button“ von 21st.dev (`@keyframes heartbeat` in `src/styles/global.css`). Auf Handy und Tablet sitzen beide kleiner in den Ecken.
 
 - Das Kreuz ist bewusst rosa und abgerundet. Ein rotes Kreuz auf weißem Grund ist als Rotkreuz-Emblem geschützt und darf nicht verwendet werden.
-- Unten links im Hero hält ein kleiner Knopf die Animation an (Barrierefreiheit, WCAG 2.2.2).
+- Unten links im Hero hält ein kleiner Knopf die Animation an, ein zweiter Klick setzt sie fort (Barrierefreiheit, WCAG 2.2.2). Seine Beschriftung wechselt passend zwischen „Animation anhalten“ und „Animation fortsetzen“.
 - Bei „Bewegung reduzieren“ im Betriebssystem steht alles still und der Knopf wird ausgeblendet.
 - Außerhalb des sichtbaren Bereichs pausiert die Animation, um Akku zu sparen.
 
@@ -87,6 +89,7 @@ Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fl
 - Mit JavaScript werden die Formulare im Hintergrund gesendet und zeigen direkt eine Erfolgs- oder Fehlermeldung. Ohne JavaScript landet man nach dem Absenden auf der Seite `/danke/`.
 - Spamschutz: verstecktes Honigtopf-Feld (`bot-field`) plus der automatische Spamfilter von Netlify.
 - Die E-Mail hat einen sprechenden Betreff (z. B. „Neue Kontaktanfrage (Türkisch) über pflegecanvita.de – #…“). Das Feld `sprache` zeigt, in welcher Sprache geantwortet werden sollte. Weil das Feld `email` heißt, kann man direkt auf die Mail antworten.
+- Die Feldnamen sind deutsch (`name`, `email`, `telefon`, `nachricht`, bei Bewerbungen außerdem `vorname`, `nachname`, `position`, `lebenslauf`), weil Netlify sie genau so als Beschriftung in die E-Mail ans Büro schreibt – egal, in welcher Sprache das Formular ausgefüllt wurde.
 - Lebensläufe (nur PDF, max. 5 MB) speichert Netlify; in der E-Mail steht ein Link zur Datei. Netlify erlaubt höchstens 8 MB pro Einsendung.
 - Einsendungen liegen im Netlify-Dashboard unter **Forms**. Bewerbungen bitte regelmäßig exportieren und dort löschen (Datenschutz).
 
@@ -105,7 +108,7 @@ Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fl
 | `npm run check`       | TypeScript- und Astro-Prüfung                                                 |
 | `npm run check:forms` | Vergleicht die Formularfelder im Build mit `public/__forms.html`              |
 | `npm run icons`       | Erzeugt Favicons und App-Icons aus `src/assets/brand/canvita-mark.png`         |
-| `npm run og-image`    | Erzeugt das Vorschaubild für Social Media (`public/og-image.jpg`)             |
+| `npm run og-image`    | Erzeugt die Vorschaubilder für Social Media je Sprache (`public/og-image.jpg`, `og-image-en.jpg`, `og-image-tr.jpg`) aus Claim und Telefonnummer. Nach Änderungen daran neu ausführen; braucht Playwright |
 | `npm run fonts:tr`    | Erzeugt die kleinen Schriftdateien mit Ğ ğ İ Ş ş in `src/assets/fonts/`. Nur nach einem Update der Schriftpakete nötig; braucht Python mit `pip install fonttools brotli` |
 
 ## Technik
@@ -113,6 +116,6 @@ Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fl
 - [Astro](https://astro.build) 7 (statischer Build) mit eingebauter Mehrsprachigkeit
 - [Tailwind CSS](https://tailwindcss.com) 4
 - Icons: [Lucide](https://lucide.dev); Social-Media-Logos: [Simple Icons](https://simpleicons.org) (CC0)
-- Schriften selbst gehostet (Cormorant Garamond, Inter) – keine Verbindung zu Google Fonts. Türkische Seiten laden für Ğ ğ İ Ş ş eigene Mini-Dateien (je unter 4 KB) statt der großen Zeichensatz-Erweiterungen (siehe `astro.config.mjs`).
+- Schriften selbst gehostet (Cormorant Garamond, Inter) – keine Verbindung zu Google Fonts. Türkische Seiten laden für Ğ ğ İ Ş ş eigene Mini-Dateien (je unter 4 KB) statt der großen Zeichensatz-Erweiterungen (Unicode-Bereiche in `src/config/font-ranges.mjs`).
 - Karte: [Leaflet](https://leafletjs.com) + OpenStreetMap, wird erst nach Klick geladen
 - Kaum JavaScript: Menü, Sprachauswahl, Leistungs-Dialoge, Formulare und Karte (Vanilla JS)

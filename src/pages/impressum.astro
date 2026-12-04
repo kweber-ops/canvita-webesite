@@ -11,8 +11,8 @@ const directors = new Intl.ListFormat('de', { type: 'conjunction' }).format(lega
   description={`Impressum der ${site.legalName} (${site.name}) in ${address.city}: Anbieterangaben, Kontakt, Registereintrag und weitere Pflichtangaben.`}
   path="/impressum/"
 >
-  <!-- Bitte vor Veröffentlichung rechtlich prüfen lassen (z. B. Berufsbezeichnung/Aufsichtsbehörde für Pflegeberufe, Streitbeilegung). -->
-  <h2>Angaben gemäß § 5 DDG</h2>
+  {/* Bitte vor Veröffentlichung rechtlich prüfen lassen (z. B. Berufsbezeichnung/Aufsichtsbehörde für Pflegeberufe, Streitbeilegung). */}
+  <h2>Angaben gemäß §&nbsp;5 DDG</h2>
   <address>
     {site.legalName}<br />
     {address.street}<br />
@@ -39,7 +39,7 @@ const directors = new Intl.ListFormat('de', { type: 'conjunction' }).format(lega
 
   <h2>Umsatzsteuer-ID</h2>
   <p>
-    Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG:<br />
+    Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27&nbsp;a UStG:<br />
     {legal.vatId}
   </p>
 
@@ -53,7 +53,7 @@ const directors = new Intl.ListFormat('de', { type: 'conjunction' }).format(lega
     BIC: {legal.bank.bic}
   </p>
 
-  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV</h2>
   <address>
     {directors}<br />
     {site.legalName}<br />

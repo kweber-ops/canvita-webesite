@@ -34,6 +34,7 @@ export const de = {
     external: 'öffnet in neuem Tab',
     required: 'Pflichtfeld',
     pauseAnimation: 'Animation anhalten',
+    resumeAnimation: 'Animation fortsetzen',
   },
 
   nav: {
@@ -43,14 +44,13 @@ export const de = {
     vision: 'Vision & Mission',
     contact: 'Kontakt',
     career: 'Karriere',
-    languageLabel: 'Sprache / Language / Dil',
   },
 
   hero: {
     eyebrow: 'Ambulanter Pflegedienst in Krefeld',
     /** Text zwischen *Sternchen* wird farbig hervorgehoben. */
     title: 'Professionelle Pflege & Betreuung für *Ihre Liebsten*',
-    lead: 'Zuhause gut versorgt – einfühlsam, zuverlässig und rund um die Uhr erreichbar.',
+    lead: 'Zuhause gut versorgt – einfühlsam, zuverlässig und ganz persönlich.',
     ctaPrimary: 'Beratung anfragen',
     badges: ['Rund um die Uhr erreichbar', 'Examinierte Pflegekräfte', 'Beratung bei Ihnen zuhause'],
     claim: 'Pflege mit Herz und Vertrauen',
@@ -58,7 +58,7 @@ export const de = {
 
   services: {
     title: 'Unsere Leistungen',
-    lead: 'Alles, was es für ein selbstbestimmtes Leben zu Hause braucht.',
+    lead: 'Alles, was es für ein selbstbestimmtes Leben zuhause braucht.',
     more: 'Details ansehen',
     dialogCta: 'Beratung anfragen',
     dialogCall: 'Anrufen',
@@ -85,7 +85,7 @@ export const de = {
       },
       {
         id: 'behandlungspflege',
-        title: 'Behandlungspflege',
+        title: 'Behandlungs\u00adpflege',
         teaser: 'Medizinische Versorgung durch examinierte Pflegekräfte – sicher und fachgerecht.',
         intro: 'Medizinische Maßnahmen führen wir fachgerecht bei Ihnen zuhause durch.',
         points: [
@@ -117,7 +117,7 @@ export const de = {
       },
       {
         id: 'betreuung',
-        title: 'Betreuung & Alltagsbegleitung',
+        title: 'Betreuung & Alltags\u00adbegleitung',
         teaser: 'Gesellschaft, Begleitung zu Terminen und Hilfe beim Einkauf – für mehr Lebensqualität.',
         intro: 'Mehr Lebensqualität durch Unterstützung und gemeinsame Zeit.',
         points: [
@@ -129,7 +129,7 @@ export const de = {
       },
       {
         id: 'verhinderungspflege',
-        title: 'Verhinderungspflege',
+        title: 'Verhinderungs\u00adpflege',
         teaser: 'Wir springen ein, wenn pflegende Angehörige eine Auszeit brauchen.',
         intro: 'Auch pflegende Angehörige brauchen Zeit zum Durchatmen.',
         points: [
@@ -141,7 +141,7 @@ export const de = {
       },
       {
         id: 'beratung',
-        title: 'Beratungsbesuche',
+        title: 'Beratungs\u00adbesuche',
         teaser: 'Persönliche Beratung bei Ihnen zuhause – auch nach § 37 Abs. 3 SGB XI.',
         intro: 'Jede Pflegesituation ist einzigartig – wir nehmen uns Zeit, sie zu verstehen.',
         points: [
@@ -157,7 +157,7 @@ export const de = {
   },
 
   about: {
-    title: 'Professionelle Pflege mit Herz',
+    title: 'Nah bei Ihnen',
     text: 'Canvita ist Ihr ambulanter Pflegedienst in Krefeld. Unser qualifiziertes Team begleitet Menschen einfühlsam und zuverlässig – für ein würdevolles Leben im eigenen Zuhause.',
     values: [
       {
@@ -179,7 +179,7 @@ export const de = {
   },
 
   vision: {
-    title: 'Unsere Werte für ein würdevolles Leben',
+    title: 'Wofür wir stehen',
     vision: {
       title: 'Unsere Vision',
       text: 'Jeder Mensch hat das Recht auf ein würdevolles, selbstbestimmtes Leben in vertrauter Umgebung – so lange wie möglich.',
@@ -246,7 +246,7 @@ export const de = {
   },
 
   career: {
-    eyebrow: 'Karriere',
+    eyebrow: 'Wir suchen Verstärkung',
     title: 'Karriere bei Canvita',
     lead: 'Werden Sie Teil unseres Teams – und helfen Sie uns, Menschen ein würdevolles Leben zu ermöglichen.',
     formTitle: 'Ihre Bewerbung',
@@ -286,12 +286,14 @@ export const de = {
   },
 
   footer: {
-    text: 'Ihr ambulanter Pflegedienst in Krefeld – einfühlsam, zuverlässig und rund um die Uhr erreichbar.',
+    text: 'Ihr ambulanter Pflegedienst in Krefeld.',
     quickLinks: 'Schnelllinks',
     services: 'Leistungen',
     contact: 'Kontakt',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+    /** Zusatz hinter Links auf Impressum/Datenschutz (gibt es nur auf Deutsch) */
+    germanOnly: '',
     rights: 'Alle Rechte vorbehalten.',
     social: 'Folgen Sie uns',
   },

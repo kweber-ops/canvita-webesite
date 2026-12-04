@@ -15,6 +15,7 @@
 
       WICHTIG: Formularnamen und Feldnamen müssen exakt mit den sichtbaren Formularen übereinstimmen.
       Felder, die hier fehlen, verwirft Netlify beim Einsenden stillschweigend.
+      Die Feldnamen sind deutsch, weil Netlify sie so in der Benachrichtigungs-Mail anzeigt.
       Nach jeder Änderung an einem Formular: npm run build und danach npm run check:forms ausführen.
     -->
 
@@ -25,8 +26,8 @@
       <p><label>Bitte nicht ausfüllen: <input name="bot-field" /></label></p>
       <p><label>Name <input type="text" name="name" /></label></p>
       <p><label>E-Mail <input type="email" name="email" /></label></p>
-      <p><label>Telefon <input type="tel" name="phone" /></label></p>
-      <p><label>Nachricht <textarea name="message"></textarea></label></p>
+      <p><label>Telefon <input type="tel" name="telefon" /></label></p>
+      <p><label>Nachricht <textarea name="nachricht"></textarea></label></p>
       <p><label><input type="checkbox" name="datenschutz" value="ja" /> Datenschutz</label></p>
     </form>
 
@@ -35,20 +36,20 @@
       <input type="hidden" name="subject" value="Neue Bewerbung über pflegecanvita.de – #%{submissionId}" />
       <input type="hidden" name="sprache" />
       <p><label>Bitte nicht ausfüllen: <input name="bot-field" /></label></p>
-      <p><label>Vorname <input type="text" name="firstName" /></label></p>
-      <p><label>Nachname <input type="text" name="lastName" /></label></p>
+      <p><label>Vorname <input type="text" name="vorname" /></label></p>
+      <p><label>Nachname <input type="text" name="nachname" /></label></p>
       <p><label>E-Mail <input type="email" name="email" /></label></p>
-      <p><label>Telefon <input type="tel" name="phone" /></label></p>
+      <p><label>Telefon <input type="tel" name="telefon" /></label></p>
       <p>
         <label>
           Position
-          <select name="specialization">
+          <select name="position">
             <option value="">Bitte wählen</option>
           </select>
         </label>
       </p>
-      <p><label>Lebenslauf (PDF) <input type="file" name="cv" accept="application/pdf,.pdf" /></label></p>
-      <p><label>Nachricht <textarea name="message"></textarea></label></p>
+      <p><label>Lebenslauf (PDF) <input type="file" name="lebenslauf" accept="application/pdf,.pdf" /></label></p>
+      <p><label>Nachricht <textarea name="nachricht"></textarea></label></p>
       <p><label><input type="checkbox" name="datenschutz" value="ja" /> Datenschutz</label></p>
     </form>
   </body>

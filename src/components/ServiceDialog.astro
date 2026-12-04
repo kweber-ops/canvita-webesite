@@ -23,7 +23,7 @@ const id = `leistung-${item.id}`;
     <header class="relative flex items-start gap-5 border-b border-line bg-cream-100 px-6 pt-7 pb-6 sm:px-9 sm:pt-9 sm:pb-7">
       <Icon size={30} stroke-width={1.4} aria-hidden="true" class="mt-1 hidden shrink-0 text-rose-600 sm:block" />
       <div class="min-w-0">
-        <h3 id={`${id}-title`} class="font-display pr-12 text-[1.75rem] leading-tight font-semibold hyphens-auto sm:text-[2rem]">
+        <h3 id={`${id}-title`} class="font-display pr-12 text-[1.75rem] leading-tight font-semibold hyphens-manual sm:text-[2rem]">
           {item.title}
         </h3>
         <p class="mt-2">{item.intro}</p>
@@ -47,7 +47,7 @@ const id = `leistung-${item.id}`;
       </a>
     </header>
 
-    <!-- Scrollbereich per Tastatur erreichbar (lange Listen auf kleinen Bildschirmen) -->
+    {/* Scrollbereich per Tastatur erreichbar (lange Listen auf kleinen Bildschirmen) */}
     <div
       class="overflow-y-auto px-6 py-7 focus-visible:outline-offset-[-3px] sm:px-9"
       tabindex="0"

@@ -52,6 +52,13 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-map-consent]'))
       L.control
         .zoom({ zoomInTitle: root.dataset.zoomIn ?? 'Zoom in', zoomOutTitle: root.dataset.zoomOut ?? 'Zoom out' })
         .addTo(map);
+      // Schließen-Knopf der Marker-Sprechblase übersetzen (Leaflet beschriftet ihn fest mit „Close popup“)
+      map.on('popupopen', (event) => {
+        event.popup
+          .getElement()
+          ?.querySelector('.leaflet-popup-close-button')
+          ?.setAttribute('aria-label', root.dataset.close ?? 'Close');
+      });
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,

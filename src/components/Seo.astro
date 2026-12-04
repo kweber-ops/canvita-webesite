@@ -21,7 +21,10 @@ const siteUrl = Astro.site ?? new URL(site.url);
 const canonical = new URL(localizePath(path, lang), siteUrl).href;
 const alts = alternates ? alternateUrls(path, siteUrl) : [];
 const xDefault = alts.find((a) => a.lang === 'de')?.href;
-const ogImage = new URL('/og-image.jpg', siteUrl).href;
+// Vorschaubild je Sprache (npm run og-image erzeugt alle drei)
+const ogImage = new URL(lang === 'de' ? '/og-image.jpg' : `/og-image-${lang}.jpg`, siteUrl).href;
+/** Weiche Trennstellen (\u00ad) gehören nicht in strukturierte Daten */
+const plain = (text: string) => text.replaceAll('\u00ad', '');
 const otherLocales = langs.filter((l) => l !== lang).map((l) => useTranslations(l).meta.ogLocale);
 
 const jsonLd = schema
@@ -31,7 +34,7 @@ const jsonLd = schema
       '@id': `${site.url}/#organization`,
       name: site.name,
       legalName: site.legalName,
-      slogan: site.claim,
+      slogan: t.hero.claim,
       description: t.meta.home.description,
       url: new URL(localizePath('/', lang), siteUrl).href,
       logo: new URL('/brand/canvita-logo.png', siteUrl).href,
@@ -55,10 +58,10 @@ const jsonLd = schema
       areaServed: { '@type': 'City', name: site.address.city },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: t.services.title,
+        name: plain(t.services.title),
         itemListElement: t.services.items.map((item) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: item.title, description: item.teaser },
+          itemOffered: { '@type': 'Service', name: plain(item.title), description: plain(item.teaser) },
         })),
       },
     }
@@ -82,7 +85,7 @@ const jsonLd = schema
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={`${site.name} – ${site.claim}`} />
+<meta property="og:image:alt" content={`${site.name} – ${t.hero.claim}`} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />

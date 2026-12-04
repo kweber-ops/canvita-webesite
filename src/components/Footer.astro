@@ -126,14 +126,14 @@ const headingClass = 'text-[0.8125rem] leading-tight font-semibold tracking-[0.2
       <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
           <li>
-            <a href="/impressum/" {...legalLinkAttrs} class={linkClass}>{t.footer.imprint}</a>
+            <a href="/impressum/" {...legalLinkAttrs} class={linkClass}>{t.footer.imprint}{t.footer.germanOnly}</a>
           </li>
           <li>
-            <a href="/datenschutz/" {...legalLinkAttrs} class={linkClass}>{t.footer.privacy}</a>
+            <a href="/datenschutz/" {...legalLinkAttrs} class={linkClass}>{t.footer.privacy}{t.footer.germanOnly}</a>
           </li>
         </ul>
 
-        <!-- Sprachwahl immer sichtbar (auch ohne JavaScript) -->
+        {/* Sprachwahl immer sichtbar (auch ohne JavaScript) */}
         <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.a11y.chooseLanguage}>
           {
             langs.map((l) => (

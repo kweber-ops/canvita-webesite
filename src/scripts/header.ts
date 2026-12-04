@@ -76,7 +76,8 @@ if (header) {
     if (event.matches) setMenu(false);
   });
 
-  // Aktive Sektion in der Navigation markieren (nur auf der Startseite)
+  // Aktive Sektion in der Navigation markieren (nur auf der Startseite).
+  // Auf den Karriere-Seiten markiert Header.astro „Karriere“ schon beim Bauen (data-active, aria-current).
   const links = Array.from(header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
   const sections = ['home', 'services', 'about', 'vision-mission', 'contact']
     .map((id) => document.getElementById(id))
@@ -104,9 +105,5 @@ if (header) {
       { rootMargin: '-35% 0px -50% 0px', threshold: [0, 0.01, 0.25, 0.5, 0.75, 1] },
     );
     sections.forEach((section) => observer.observe(section));
-  } else if (location.pathname.includes('/karriere/')) {
-    links.forEach((link) => {
-      link.dataset.active = String(link.dataset.navLink === 'career');
-    });
   }
 }

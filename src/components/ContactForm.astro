@@ -16,10 +16,10 @@ const f = t.form;
 const formId = 'kontakt';
 ---
 
-<!--
+{/*
   Netlify-Formular „kontakt“ – Feldnamen müssen mit public/__forms.html übereinstimmen
-  (Prüfung: npm run check:forms).
--->
+  (Prüfung: npm run check:forms). Feldnamen auf Deutsch: Netlify zeigt sie so in der E-Mail ans Büro.
+*/}
 <form
   name="kontakt"
   method="POST"
@@ -60,7 +60,7 @@ const formId = 'kontakt';
     </div>
     <FormField
       id={`${formId}-phone`}
-      name="phone"
+      name="telefon"
       type="tel"
       label={f.phone}
       placeholder={f.phonePlaceholder}
@@ -70,7 +70,7 @@ const formId = 'kontakt';
     />
     <FormField
       id={`${formId}-message`}
-      name="message"
+      name="nachricht"
       label={f.message}
       placeholder={f.messagePlaceholder}
       multiline

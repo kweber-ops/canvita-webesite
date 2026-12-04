@@ -26,10 +26,11 @@ const m = t.contact.map;
   data-error={m.error}
   data-zoom-in={m.zoomIn}
   data-zoom-out={m.zoomOut}
+  data-close={t.a11y.close}
 >
   <div class="relative min-h-80 bg-cream-200 sm:aspect-[16/9] sm:min-h-0 lg:aspect-[16/11]">
     <div data-map-placeholder class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-      <!-- Stilisierte Straßen (rein dekorativ) -->
+      {/* Stilisierte Straßen (rein dekorativ) */}
       <svg aria-hidden="true" class="absolute inset-0 h-full w-full text-white/80" preserveAspectRatio="none" viewBox="0 0 400 260" fill="none">
         <path d="M-10 190 C 90 170, 150 120, 230 130 S 360 80, 420 60" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
         <path d="M120 -10 C 130 80, 110 160, 150 280" stroke="currentColor" stroke-width="8" stroke-linecap="round" />

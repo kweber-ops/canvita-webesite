@@ -33,6 +33,7 @@ export const en: Dictionary = {
     external: 'opens in a new tab',
     required: 'required',
     pauseAnimation: 'Pause animation',
+    resumeAnimation: 'Resume animation',
   },
 
   nav: {
@@ -42,14 +43,13 @@ export const en: Dictionary = {
     vision: 'Vision & mission',
     contact: 'Contact',
     career: 'Careers',
-    languageLabel: 'Sprache / Language / Dil',
   },
 
   hero: {
     eyebrow: 'Home care service in Krefeld',
     /** Text zwischen *Sternchen* wird farbig hervorgehoben. */
     title: 'Professional care & support for *your loved ones*',
-    lead: 'Well looked after at home – compassionate, reliable and on call 24/7.',
+    lead: 'Well looked after at home – compassionate, reliable and personal.',
     ctaPrimary: 'Ask for advice',
     badges: ['On call 24/7', 'Qualified nurses', 'Advice in your home'],
     claim: 'Care with heart and trust',
@@ -156,7 +156,7 @@ export const en: Dictionary = {
   },
 
   about: {
-    title: 'Professional care with heart',
+    title: 'Close to you',
     text: 'Canvita is your home care service in Krefeld. Our qualified team gives people compassionate, reliable support – for a dignified life in their own home.',
     values: [
       {
@@ -178,7 +178,7 @@ export const en: Dictionary = {
   },
 
   vision: {
-    title: 'Our values for a dignified life',
+    title: 'What we stand for',
     vision: {
       title: 'Our vision',
       text: 'Everyone has the right to a dignified, independent life in familiar surroundings – for as long as possible.',
@@ -245,7 +245,7 @@ export const en: Dictionary = {
   },
 
   career: {
-    eyebrow: 'Careers',
+    eyebrow: 'We are hiring',
     title: 'Careers at Canvita',
     lead: 'Join our team – and help people live with dignity.',
     formTitle: 'Your application',
@@ -285,12 +285,13 @@ export const en: Dictionary = {
   },
 
   footer: {
-    text: 'Your home care service in Krefeld – compassionate, reliable and on call 24/7.',
+    text: 'Your home care service in Krefeld.',
     quickLinks: 'Quick links',
     services: 'Services',
     contact: 'Contact',
     imprint: 'Legal notice',
     privacy: 'Privacy policy',
+    germanOnly: ' (in German)',
     rights: 'All rights reserved.',
     social: 'Follow us',
   },
