@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+/*
+ * Design-Tokens – Farben aus dem Canvita-Logo
+ * Navy  = Haus im Logo  → Vertrauen, Struktur, Professionalität
+ * Rosé  = Herz im Logo  → Nähe, Wärme, Handlungsaufforderung
+ * Creme = warme, ruhige Flächen statt kühlem Blau-Weiß
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+
+  --color-navy-50: #f4f3fb;
+  --color-navy-100: #e7e6f6;
+  --color-navy-200: #d0cdee;
+  --color-navy-300: #aca7de;
+  --color-navy-400: #827cc9;
+  --color-navy-500: #5d56b3;
+  --color-navy-600: #46409c;
+  --color-navy-700: #2a2580;
+  --color-navy-800: #221e68;
+  --color-navy-900: #1a1750;
+  --color-navy-950: #110f36;
+
+  --color-rose-50: #fff1f5;
+  --color-rose-100: #ffe2eb;
+  --color-rose-200: #ffc7d8;
+  --color-rose-300: #ff9ab8;
+  --color-rose-400: #f9578a;
+  --color-rose-500: #e8125f;
+  --color-rose-600: #cf0d53;
+  --color-rose-700: #b80c4b;
+  --color-rose-800: #940d40;
+  --color-rose-900: #7b0f39;
+
+  --color-cream-50: #fefcf9;
+  --color-cream-100: #fbf8f3;
+  --color-cream-200: #f5efe5;
+  --color-cream-300: #ebe0cf;
+
+  --color-ink: #1d1b3a;
+  --color-muted: #55536b;
+
+  --radius-4xl: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(29 27 58 / 0.04), 0 10px 30px -10px rgb(29 27 58 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(29 27 58 / 0.05), 0 22px 44px -16px rgb(29 27 58 / 0.22);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(3deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-[1.0625rem] leading-relaxed text-muted antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Abstand für den fixierten Header beim Springen zu Ankern */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    @apply bg-rose-100 text-navy-900;
+  }
+
+  /* Weiche Variante der Fraunces (Achse "SOFT") für alle Display-Überschriften */
+  .font-display {
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-navy-700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-rose-600 uppercase;
+  }
+
+  .heading-xl {
+    @apply font-display text-[2.6rem] leading-[1.06] font-semibold tracking-[-0.02em] sm:text-5xl lg:text-[4rem];
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  .heading-lg {
+    @apply font-display text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.015em] sm:text-[2.75rem];
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted sm:text-xl;
+  }
+
+  /* Buttons: immer "btn" + Variante, z. B. class="btn btn-primary" */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold whitespace-nowrap transition duration-200 ease-out select-none focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .btn-primary {
+    @apply bg-rose-600 text-white shadow-[0_10px_24px_-10px_rgb(207_13_83/0.7)] hover:-translate-y-0.5 hover:bg-rose-700 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-navy-700/15 bg-white text-navy-800 hover:-translate-y-0.5 hover:border-navy-700/35 hover:bg-navy-50 active:translate-y-0;
+  }
+
+  .btn-navy {
+    @apply bg-navy-700 text-white hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0;
+  }
+
+  .link {
+    @apply font-medium text-navy-700 underline decoration-navy-700/30 underline-offset-4 transition-colors hover:text-rose-700 hover:decoration-rose-600;
+  }
+
+  .card {
+    @apply rounded-3xl border border-navy-900/[0.06] bg-white shadow-soft;
+  }
+
+  .icon-badge {
+    @apply inline-flex shrink-0 items-center justify-center rounded-2xl;
+  }
+
+  /* Formulare */
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .field {
+    @apply block w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgb(29_27_58/0.04)] transition placeholder:text-muted/60 hover:border-navy-900/30 focus:border-navy-700 focus:ring-4 focus:ring-navy-700/10 focus:outline-none;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-rose-600 focus:border-rose-600 focus:ring-rose-600/15;
+  }
+
+  .field-error {
+    @apply mt-1.5 hidden text-sm font-medium text-rose-700;
+  }
+
+  .field-error.is-visible {
+    @apply flex items-start gap-1.5;
+  }
+
+  /* Weiche Farbflächen als Verlauf – deutlich günstiger zu rendern als filter: blur() */
+  .glow-rose {
+    background: radial-gradient(closest-side, rgb(255 199 216 / 0.6), rgb(255 199 216 / 0));
+  }
+
+  .glow-navy {
+    background: radial-gradient(closest-side, rgb(208 205 238 / 0.65), rgb(208 205 238 / 0));
+  }
+
+  .glow-rose-dark {
+    background: radial-gradient(closest-side, rgb(232 18 95 / 0.28), rgb(232 18 95 / 0));
+  }
+
+  .glow-navy-dark {
+    background: radial-gradient(closest-side, rgb(93 86 179 / 0.45), rgb(93 86 179 / 0));
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgb(42 37 128 / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Einblend-Animationen – nur aktiv, wenn JavaScript läuft */
+@layer utilities {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Native Dialoge (Leistungsdetails) */
+dialog.service-dialog {
+  @apply m-auto max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-hidden rounded-4xl border-0 bg-white p-0 text-muted shadow-lift;
+}
+
+dialog.service-dialog::backdrop {
+  background: rgb(17 15 54 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+dialog.service-dialog[open] {
+  animation: dialog-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ohne JavaScript: Dialog als einfaches Overlay über den Anker (#leistung-…) anzeigen */
+html:not(.dialogs-ready) dialog.service-dialog:target {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  height: fit-content;
+  box-shadow:
+    0 0 0 100vmax rgb(17 15 54 / 0.55),
+    var(--shadow-lift);
+}
+
+html:not(.dialogs-ready) [data-dialog-close],
+html.dialogs-ready [data-dialog-close-fallback] {
+  display: none;
+}
+
+/* Seite im Hintergrund nicht mitscrollen, solange ein Dialog offen ist */
+html:has(dialog.service-dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Leaflet-Karte im Markenlook */
+.canvita-map .leaflet-control-attribution {
+  @apply text-[11px];
+}
+
+.canvita-map .leaflet-bar a {
+  @apply text-navy-800;
+}
+
+.canvita-pin {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 6px 8px rgb(17 15 54 / 0.35));
+}

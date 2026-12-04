@@ -1,0 +1,79 @@
+---
+import { CircleAlert } from '@lucide/astro';
+
+/**
+ * Eingabefeld mit Label und Fehlermeldung.
+ * Die Fehlermeldung (id = `${id}-error`) füllt src/scripts/forms.ts.
+ */
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel';
+  required?: boolean;
+  placeholder?: string;
+  autocomplete?: string;
+  multiline?: boolean;
+  rows?: number;
+  /** Zusatz hinter dem Label bei optionalen Feldern, z. B. "optional" */
+  optionalLabel?: string;
+  maxlength?: number;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  placeholder,
+  autocomplete,
+  multiline = false,
+  rows = 5,
+  optionalLabel,
+  maxlength,
+  class: className,
+} = Astro.props;
+
+const errorId = `${id}-error`;
+---
+
+<div class={className}>
+  <label for={id} class="field-label">
+    {label}
+    {required && <span class="text-rose-700" aria-hidden="true"> *</span>}
+    {!required && optionalLabel && <span class="font-normal text-muted"> ({optionalLabel})</span>}
+  </label>
+  {
+    multiline ? (
+      <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        required={required}
+        placeholder={placeholder}
+        maxlength={maxlength}
+        aria-describedby={errorId}
+        class="field min-h-36 resize-y"
+      />
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        autocomplete={autocomplete}
+        maxlength={maxlength}
+        inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined}
+        aria-describedby={errorId}
+        class="field"
+      />
+    )
+  }
+  <p id={errorId} class="field-error">
+    <CircleAlert size={16} aria-hidden="true" class="mt-0.5 shrink-0" />
+    <span data-error-text></span>
+  </p>
+</div>

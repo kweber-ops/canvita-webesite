@@ -1,0 +1,79 @@
+---
+import { Font, fontData } from 'astro:assets';
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Sprachneutraler Pfad dieser Seite, z. B. "/" oder "/karriere/bewerbung/" */
+  path: string;
+  /** Gibt es die Seite in allen Sprachen? (sonst kein hreflang, Sprachwechsel führt zur Startseite) */
+  multilingual?: boolean;
+  noindex?: boolean;
+  schema?: boolean;
+}
+
+const { lang, title, description, path, multilingual = true, noindex = false, schema = false } = Astro.props;
+const t = useTranslations(lang);
+
+/*
+ * Nur die wichtigsten Schriftdateien vorladen (lateinischer Zeichensatz):
+ * Fraunces normal + kursiv (Überschriften) und Inter (Fließtext).
+ * Die Reihenfolge entspricht den Varianten in astro.config.mjs (Index 0 = latin, Fraunces Index 2 = latin kursiv).
+ * Erweiterte Zeichen (z. B. Türkisch) lädt der Browser bei Bedarf automatisch nach.
+ */
+const preloadFonts = [fontData['--font-fraunces']?.[0], fontData['--font-fraunces']?.[2], fontData['--font-inter']?.[0]]
+  .map((font) => font?.src.find((src) => src.url.endsWith('.woff2'))?.url)
+  .filter((url): url is string => Boolean(url));
+---
+
+<!doctype html>
+<html lang={t.meta.htmlLang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {preloadFonts.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-fraunces" />
+    <Seo
+      lang={lang}
+      title={title}
+      description={description}
+      path={path}
+      alternates={multilingual}
+      noindex={noindex}
+      schema={schema}
+    />
+    <meta name="theme-color" content="#fbf8f3" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#main"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-navy-700 px-5 py-3 font-semibold text-white shadow-lift transition focus:translate-y-0"
+    >
+      {t.a11y.skipToContent}
+    </a>
+    <Header lang={lang} path={multilingual ? path : '/'} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

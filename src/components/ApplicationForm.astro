@@ -1,0 +1,196 @@
+---
+import { CircleCheckBig, CircleAlert, FileUp, FileText, Trash, ChevronDown } from '@lucide/astro';
+import FormField from './FormField.astro';
+import ConsentField from './ConsentField.astro';
+import FormStatus from './FormStatus.astro';
+import { site } from '../config/site';
+import { formLanguageName, mailSubject } from '../config/forms';
+import { localizePath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const f = t.form;
+const c = t.career;
+const formId = 'bewerbung';
+const maxMb = site.forms.maxCvSizeMb;
+---
+
+<!--
+  Netlify-Formular „bewerbung“ (mit Datei-Upload) – Feldnamen müssen mit public/__forms.html
+  übereinstimmen (Prüfung: npm run check:forms).
+-->
+<form
+  name="bewerbung"
+  method="POST"
+  action={localizePath('/danke/', lang)}
+  enctype="multipart/form-data"
+  data-form="bewerbung"
+  data-msg-required={f.errors.required}
+  data-msg-email={f.errors.email}
+  data-msg-consent={f.errors.consent}
+  data-msg-select={f.errors.select}
+  data-msg-file-missing={f.errors.fileMissing}
+  data-msg-file-type={f.errors.fileType}
+  data-msg-file-size={f.errors.fileSize}
+>
+  <input type="hidden" name="form-name" value="bewerbung" />
+  <input type="hidden" name="subject" value={mailSubject('bewerbung', lang)} />
+  <input type="hidden" name="sprache" value={formLanguageName[lang]} />
+  <p class="hidden" aria-hidden="true">
+    <label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="space-y-5" data-form-body>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <FormField
+        id={`${formId}-firstName`}
+        name="firstName"
+        label={c.firstName}
+        placeholder={c.firstNamePlaceholder}
+        autocomplete="given-name"
+        maxlength={80}
+        required
+      />
+      <FormField
+        id={`${formId}-lastName`}
+        name="lastName"
+        label={c.lastName}
+        placeholder={c.lastNamePlaceholder}
+        autocomplete="family-name"
+        maxlength={80}
+        required
+      />
+      <FormField
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        label={f.email}
+        placeholder={f.emailPlaceholder}
+        autocomplete="email"
+        maxlength={160}
+        required
+      />
+      <FormField
+        id={`${formId}-phone`}
+        name="phone"
+        type="tel"
+        label={f.phone}
+        placeholder={c.phonePlaceholder}
+        autocomplete="tel"
+        maxlength={40}
+        required
+      />
+    </div>
+
+    <div>
+      <label for={`${formId}-specialization`} class="field-label">
+        {c.position}<span class="text-rose-700" aria-hidden="true"> *</span>
+      </label>
+      <div class="relative">
+        <select
+          id={`${formId}-specialization`}
+          name="specialization"
+          required
+          aria-describedby={`${formId}-specialization-error`}
+          class="field cursor-pointer appearance-none pr-12"
+        >
+          <option value="" disabled selected>{c.positionPlaceholder}</option>
+          {c.positions.map((position) => <option value={position.value}>{position.label}</option>)}
+        </select>
+        <ChevronDown
+          size={20}
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-navy-700"
+        />
+      </div>
+      <p id={`${formId}-specialization-error`} class="field-error">
+        <CircleAlert size={16} aria-hidden="true" class="mt-0.5 shrink-0" />
+        <span data-error-text></span>
+      </p>
+    </div>
+
+    <div>
+      <span class="field-label" id={`${formId}-cv-label`}>
+        {c.cv}<span class="text-rose-700" aria-hidden="true"> *</span>
+      </span>
+      <label
+        for={`${formId}-cv`}
+        data-dropzone
+        class="group relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-navy-900/20 bg-cream-50 px-6 py-8 text-center transition hover:border-navy-700/50 hover:bg-navy-50/60 has-[:focus]:border-navy-700 has-[:focus]:ring-4 has-[:focus]:ring-navy-700/10 data-[dragging]:border-rose-500 data-[dragging]:bg-rose-50 data-[invalid]:border-rose-600"
+      >
+        <input
+          id={`${formId}-cv`}
+          name="cv"
+          type="file"
+          accept="application/pdf,.pdf"
+          required
+          data-max-mb={maxMb}
+          aria-labelledby={`${formId}-cv-label ${formId}-cv-hint`}
+          aria-describedby={`${formId}-cv-error`}
+          class="sr-only"
+        />
+        <span class="icon-badge h-12 w-12 rounded-full bg-white text-rose-600 shadow-soft">
+          <FileUp size={22} aria-hidden="true" />
+        </span>
+        <span class="text-ink">
+          <span class="font-semibold text-navy-700 underline decoration-navy-700/30 underline-offset-4 group-hover:text-rose-700">
+            {c.cvChoose}
+          </span>
+          <span class="hidden sm:inline"> {c.cvDrop}</span>
+        </span>
+        <span id={`${formId}-cv-hint`} class="text-sm text-muted">{c.cvHint}</span>
+      </label>
+
+      <div data-file-info hidden class="mt-3 flex items-center gap-3 rounded-2xl bg-white p-3 pl-4 shadow-soft ring-1 ring-navy-900/5">
+        <FileText size={22} aria-hidden="true" class="shrink-0 text-rose-600" />
+        <span class="min-w-0 flex-1">
+          <span data-file-name class="block truncate font-semibold text-ink"></span>
+          <span data-file-size class="block text-sm text-muted"></span>
+        </span>
+        <button
+          type="button"
+          data-file-remove
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-rose-50 hover:text-rose-700"
+        >
+          <span class="sr-only">{c.cvRemove}</span>
+          <Trash size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      <p id={`${formId}-cv-error`} class="field-error">
+        <CircleAlert size={16} aria-hidden="true" class="mt-0.5 shrink-0" />
+        <span data-error-text></span>
+      </p>
+    </div>
+
+    <FormField
+      id={`${formId}-message`}
+      name="message"
+      label={c.message}
+      placeholder={c.messagePlaceholder}
+      multiline
+      rows={4}
+      maxlength={4000}
+      optionalLabel={f.optional}
+    />
+
+    <ConsentField formId={formId} lang={lang} />
+    <FormStatus lang={lang} submitLabel={c.submit} />
+  </div>
+
+  <div data-form-success hidden tabindex="-1" class="flex flex-col items-center px-2 py-12 text-center outline-none">
+    <span class="icon-badge h-16 w-16 rounded-full bg-rose-50 text-rose-600">
+      <CircleCheckBig size={32} aria-hidden="true" />
+    </span>
+    <h3 class="font-display mt-5 text-2xl font-semibold" style="font-variation-settings: 'SOFT' 100">{c.successTitle}</h3>
+    <p class="mt-2 max-w-sm">{c.successText}</p>
+  </div>
+</form>
+
+<script>
+  import '../scripts/forms';
+</script>

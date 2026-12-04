@@ -1,0 +1,41 @@
+---
+import { CircleAlert } from '@lucide/astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  /** Präfix für die IDs, z. B. "kontakt" */
+  formId: string;
+  lang: Lang;
+}
+
+const { formId, lang } = Astro.props;
+const t = useTranslations(lang);
+const id = `${formId}-datenschutz`;
+---
+
+<div>
+  <div class="flex items-start gap-3">
+    <input
+      id={id}
+      name="datenschutz"
+      type="checkbox"
+      value="ja"
+      required
+      aria-describedby={`${id}-error`}
+      class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-navy-700"
+    />
+    <label for={id} class="cursor-pointer text-[0.95rem] leading-relaxed">
+      {t.form.privacyBefore}<a
+        href="/datenschutz/"
+        hreflang={lang === 'de' ? undefined : 'de'}
+        target="_blank"
+        rel="noopener"
+        class="link">{t.form.privacyLink}<span class="sr-only"> ({t.a11y.external})</span></a
+      >{t.form.privacyAfter}<span class="text-rose-700" aria-hidden="true"> *</span>
+    </label>
+  </div>
+  <p id={`${id}-error`} class="field-error">
+    <CircleAlert size={16} aria-hidden="true" class="mt-0.5 shrink-0" />
+    <span data-error-text></span>
+  </p>
+</div>

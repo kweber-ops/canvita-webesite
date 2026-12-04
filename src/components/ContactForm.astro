@@ -1,0 +1,96 @@
+---
+import { CircleCheckBig } from '@lucide/astro';
+import FormField from './FormField.astro';
+import ConsentField from './ConsentField.astro';
+import FormStatus from './FormStatus.astro';
+import { formLanguageName, mailSubject } from '../config/forms';
+import { localizePath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const f = t.form;
+const formId = 'kontakt';
+---
+
+<!--
+  Netlify-Formular „kontakt“ – Feldnamen müssen mit public/__forms.html übereinstimmen
+  (Prüfung: npm run check:forms).
+-->
+<form
+  name="kontakt"
+  method="POST"
+  action={localizePath('/danke/', lang)}
+  data-form="kontakt"
+  data-msg-required={f.errors.required}
+  data-msg-email={f.errors.email}
+  data-msg-consent={f.errors.consent}
+>
+  <input type="hidden" name="form-name" value="kontakt" />
+  <input type="hidden" name="subject" value={mailSubject('kontakt', lang)} />
+  <input type="hidden" name="sprache" value={formLanguageName[lang]} />
+  <p class="hidden" aria-hidden="true">
+    <label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="space-y-5" data-form-body>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <FormField
+        id={`${formId}-name`}
+        name="name"
+        label={f.name}
+        placeholder={f.namePlaceholder}
+        autocomplete="name"
+        maxlength={120}
+        required
+      />
+      <FormField
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        label={f.email}
+        placeholder={f.emailPlaceholder}
+        autocomplete="email"
+        maxlength={160}
+        required
+      />
+    </div>
+    <FormField
+      id={`${formId}-phone`}
+      name="phone"
+      type="tel"
+      label={f.phone}
+      placeholder={f.phonePlaceholder}
+      autocomplete="tel"
+      maxlength={40}
+      optionalLabel={f.optional}
+    />
+    <FormField
+      id={`${formId}-message`}
+      name="message"
+      label={f.message}
+      placeholder={f.messagePlaceholder}
+      multiline
+      rows={5}
+      maxlength={4000}
+      required
+    />
+    <ConsentField formId={formId} lang={lang} />
+    <FormStatus lang={lang} submitLabel={f.submit} />
+  </div>
+
+  <div data-form-success hidden tabindex="-1" class="flex flex-col items-center px-2 py-10 text-center outline-none">
+    <span class="icon-badge h-16 w-16 rounded-full bg-rose-50 text-rose-600">
+      <CircleCheckBig size={32} aria-hidden="true" />
+    </span>
+    <h3 class="font-display mt-5 text-2xl font-semibold" style="font-variation-settings: 'SOFT' 100">{f.successTitle}</h3>
+    <p class="mt-2 max-w-sm">{f.successText}</p>
+  </div>
+</form>
+
+<script>
+  import '../scripts/forms';
+</script>

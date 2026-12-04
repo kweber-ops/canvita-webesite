@@ -1,0 +1,88 @@
+---
+import { HandHeart, Stethoscope, Clock3, Users, Coffee, MessagesSquare, ArrowRight, Quote } from '@lucide/astro';
+import ServiceDialog from './ServiceDialog.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const icons = {
+  grundpflege: HandHeart,
+  behandlungspflege: Stethoscope,
+  erreichbarkeit: Clock3,
+  betreuung: Users,
+  verhinderungspflege: Coffee,
+  beratung: MessagesSquare,
+} as const;
+
+const services = t.services.items.map((item, index) => ({
+  item,
+  icon: icons[item.id as keyof typeof icons] ?? HandHeart,
+  accent: (index % 2 === 0 ? 'rose' : 'navy') as 'rose' | 'navy',
+}));
+---
+
+<section id="services" class="relative bg-white py-20 sm:py-24 lg:py-28">
+  <div class="container-page">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="eyebrow">{t.services.eyebrow}</p>
+      <h2 class="heading-lg mt-4">{t.services.title}</h2>
+      <p class="lead mt-5">{t.services.lead}</p>
+    </div>
+
+    <ul role="list" class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {
+        services.map(({ item, icon: Icon, accent }, index) => (
+          <li data-reveal style={`--reveal-delay: ${(index % 3) * 90}ms`}>
+            <article class="card group relative flex h-full flex-col p-7 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift">
+              <span
+                class:list={[
+                  'icon-badge h-14 w-14 transition-colors duration-300',
+                  accent === 'rose'
+                    ? 'bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white'
+                    : 'bg-navy-50 text-navy-700 group-hover:bg-navy-700 group-hover:text-white',
+                ]}
+              >
+                <Icon size={26} aria-hidden="true" />
+              </span>
+              <h3 class="font-display mt-6 text-[1.45rem] leading-snug font-semibold" style="font-variation-settings: 'SOFT' 100">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 flex-1">{item.teaser}</p>
+              <a
+                href={`#leistung-${item.id}`}
+                data-dialog-open
+                aria-haspopup="dialog"
+                class="mt-6 inline-flex items-center gap-2 self-start font-semibold text-navy-700 transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:text-rose-700"
+              >
+                {t.services.more}
+                <span class="sr-only">: {item.title}</span>
+                <ArrowRight size={18} aria-hidden="true" class="transition-transform group-hover:translate-x-1" />
+              </a>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <figure class="mx-auto mt-16 max-w-3xl text-center lg:mt-20" data-reveal>
+      <Quote size={34} aria-hidden="true" class="mx-auto text-rose-300" />
+      <blockquote class="font-display mt-4 text-2xl leading-snug font-medium text-navy-800 italic sm:text-[1.75rem]" style="font-variation-settings: 'SOFT' 100">
+        <p>{t.services.quote}</p>
+      </blockquote>
+      <figcaption class="mt-4 text-sm font-semibold tracking-[0.08em] text-rose-700 uppercase">
+        {t.services.quoteAuthor}
+      </figcaption>
+    </figure>
+  </div>
+
+  {services.map(({ item, icon, accent }) => <ServiceDialog lang={lang} item={item} icon={icon} accent={accent} />)}
+</section>
+
+<script>
+  import '../scripts/dialogs';
+</script>
