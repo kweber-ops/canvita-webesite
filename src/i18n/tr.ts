@@ -32,6 +32,7 @@ export const tr: Dictionary = {
     callUs: 'Hemen arayın',
     external: 'yeni sekmede açılır',
     required: 'Zorunlu alan',
+    pauseAnimation: 'Animasyonu durdurun',
   },
 
   nav: {
@@ -52,11 +53,9 @@ export const tr: Dictionary = {
     ctaPrimary: 'Danışmanlık alın',
     badges: ['7/24 ulaşılabilir', 'Diplomalı bakım uzmanları', 'Evinizde danışmanlık'],
     claim: 'Sevgi ve güvenle bakım',
-    scrollHint: 'Hizmetlerimize geçin',
   },
 
   services: {
-    eyebrow: 'Hizmetler',
     title: 'Hizmetlerimiz',
     lead: 'Evde bağımsız bir yaşam için ihtiyacınız olan her şey.',
     more: 'Ayrıntılar',
@@ -157,7 +156,6 @@ export const tr: Dictionary = {
   },
 
   about: {
-    eyebrow: 'Hakkımızda',
     title: 'Sevgi dolu, profesyonel bakım',
     text: 'Canvita, Krefeld\'deki evde bakım hizmetinizdir. Nitelikli ekibimiz insanlara şefkatli ve güvenilir biçimde eşlik eder – kendi evinde onurlu bir yaşam için.',
     values: [
@@ -180,7 +178,6 @@ export const tr: Dictionary = {
   },
 
   vision: {
-    eyebrow: 'Vizyon & Misyon',
     title: 'Onurlu bir yaşam için değerlerimiz',
     vision: {
       title: 'Vizyonumuz',
@@ -193,7 +190,6 @@ export const tr: Dictionary = {
   },
 
   contact: {
-    eyebrow: 'İletişim',
     title: 'Bize ulaşın',
     lead: 'Seve seve danışmanlık veririz – birebir ve yükümlülüksüz.',
     phoneLabel: 'Bizi arayın',
@@ -211,6 +207,8 @@ export const tr: Dictionary = {
       loading: 'Harita yükleniyor …',
       error: 'Harita yüklenemedi.',
       markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
+      zoomIn: 'Yakınlaştırın',
+      zoomOut: 'Uzaklaştırın',
     },
     formTitle: 'Bize yazın',
     formIntro: '24 saat içinde size dönüş yaparız.',

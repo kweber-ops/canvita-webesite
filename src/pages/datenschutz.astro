@@ -16,9 +16,9 @@ const mailto = `mailto:${site.email}`;
 >
   {
     legal.privacyDraft && (
-      <div role="note" class="mb-8 flex items-start gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 font-semibold text-amber-950 sm:p-5">
+      <div role="note" class="mb-8 flex items-start gap-3 rounded-xs border border-amber-400 bg-amber-50 p-4 font-semibold text-amber-950 sm:p-5">
         <TriangleAlert size={22} aria-hidden="true" class="mt-0.5 shrink-0 text-amber-600" />
-        <span>Entwurf: Diese Datenschutzerklärung ist ein Entwurf und muss vor der Veröffentlichung rechtlich geprüft werden.</span>
+        <span class="min-w-0 hyphens-auto">Entwurf: Diese Datenschutzerklärung ist ein Entwurf und muss vor der Veröffentlichung rechtlich geprüft werden.</span>
       </div>
     )
   }

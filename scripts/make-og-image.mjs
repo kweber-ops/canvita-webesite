@@ -34,10 +34,11 @@ async function dataUri(path, mime) {
 }
 
 const fonts = 'node_modules/@fontsource-variable';
-const frauncesNormal = await dataUri(`${fonts}/fraunces/files/fraunces-latin-soft-normal.woff2`, 'font/woff2');
-const frauncesItalic = await dataUri(`${fonts}/fraunces/files/fraunces-latin-soft-italic.woff2`, 'font/woff2');
+const cormorantNormal = await dataUri(`${fonts}/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2`, 'font/woff2');
+const cormorantItalic = await dataUri(`${fonts}/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2`, 'font/woff2');
 const inter = await dataUri(`${fonts}/inter/files/inter-latin-wght-normal.woff2`, 'font/woff2');
 const logo = await dataUri('src/assets/brand/canvita-logo.png', 'image/png');
+const mark = await dataUri('src/assets/brand/canvita-mark.png', 'image/png');
 
 /** Einfaches HTML-Escaping für Texte aus der Konfiguration. */
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -49,13 +50,17 @@ const headline = claimMatch
   : esc(site.claim);
 const domain = new URL(site.url).hostname.replace(/^www\./, '');
 
+// Gleiches Pflegekreuz wie im Hero (rosa, abgerundet – bewusst kein Rotkreuz-Emblem)
+const crossPath =
+  'M10.5 2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v8.5H28a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-8.5V28a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8.5H2a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h8.5z';
+
 const html = /* html */ `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(${frauncesNormal}) format('woff2'); }
-  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(${frauncesItalic}) format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; src: url(${cormorantNormal}) format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; src: url(${cormorantItalic}) format('woff2'); }
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; src: url(${inter}) format('woff2'); }
 
   * { box-sizing: border-box; }
@@ -63,84 +68,74 @@ const html = /* html */ `<!doctype html>
   body {
     position: relative;
     background: #fbf8f3;
-    color: #1d1b3a;
+    color: #1b1a36;
     font-family: 'Inter', sans-serif;
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* weiche, unscharfe Farbkreise im Hintergrund */
-  .blob { position: absolute; border-radius: 50%; filter: blur(80px); }
-  .blob.rose  { width: 620px; height: 620px; right: -170px; top: -250px; background: rgba(232, 18, 95, 0.20); }
-  .blob.navy  { width: 560px; height: 560px; left: -230px; bottom: -330px; background: rgba(42, 37, 128, 0.16); }
-  .blob.rose2 { width: 360px; height: 360px; right: 120px; bottom: -220px; background: rgba(232, 18, 95, 0.10); }
-  .blob.navy2 { width: 300px; height: 300px; right: -90px; top: 250px; background: rgba(42, 37, 128, 0.08); }
+  /* feiner Rahmen wie bei Briefpapier */
+  .frame { position: absolute; inset: 26px; border: 1px solid rgba(29, 27, 58, 0.16); }
 
-  /* große, sehr zarte Herz-Linie als Anspielung auf die Bildmarke */
-  .heart { position: absolute; right: -96px; top: 96px; width: 440px; height: 440px; opacity: 0.09; }
+  /* Pflegekreuz und Logo-Medaillon wie im Hero */
+  .cross { position: absolute; right: 196px; top: 104px; width: 104px; height: 104px; }
+  .medallion {
+    position: absolute; right: 78px; top: 268px; width: 196px; height: 196px;
+    display: grid; place-items: center;
+    border-radius: 50%; background: #fff;
+    border: 1px solid rgba(29, 27, 58, 0.12);
+    box-shadow: 0 0 0 12px rgba(232, 18, 95, 0.07);
+  }
+  .medallion img { width: 66%; height: 66%; object-fit: contain; }
 
   .content {
     position: absolute; inset: 0;
-    padding: 62px 80px 64px;
+    padding: 66px 84px 70px;
     display: flex; flex-direction: column; align-items: flex-start;
   }
-  .logo { height: 84px; width: auto; display: block; }
+  .logo { height: 70px; width: auto; display: block; }
+
+  .eyebrow {
+    margin: auto 0 0;
+    display: flex; align-items: center; gap: 18px;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #2a2580;
+  }
+  .eyebrow::before { content: ''; width: 44px; height: 1px; background: #e8125f; }
 
   h1 {
-    margin: auto 0 0;
-    font-family: 'Fraunces', serif;
+    margin: 22px 0 0;
+    font-family: 'Cormorant Garamond', serif;
     font-weight: 600;
-    font-variation-settings: 'SOFT' 100;
-    font-size: 90px;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-  }
-  h1 em { font-style: italic; font-weight: 600; color: #cf0d53; }
-
-  .sub {
-    margin: 24px 0 0;
-    font-size: 32px;
-    font-weight: 500;
+    font-size: 96px;
+    line-height: 1.04;
     letter-spacing: -0.01em;
-    color: #3d3a5c;
   }
+  h1 em { font-style: italic; font-weight: 500; color: #cf0d53; }
 
-  .row { margin-top: 30px; display: flex; align-items: center; gap: 26px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 14px;
-    padding: 15px 30px 15px 24px;
-    border-radius: 999px;
-    background: #2a2580;
-    color: #fff;
-    font-size: 30px; font-weight: 600; letter-spacing: 0.01em;
-    font-variant-numeric: tabular-nums;
-    box-shadow: 0 10px 24px -10px rgba(42, 37, 128, 0.55);
+  .row { margin-top: 34px; display: flex; align-items: center; gap: 22px; }
+  .phone {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 600; color: #221e68; white-space: nowrap;
   }
-  .pill svg { width: 28px; height: 28px; flex: none; }
-  .domain { font-size: 24px; font-weight: 500; color: #5b5878; letter-spacing: 0.005em; }
+  .sep { width: 10px; height: 10px; background:
+    linear-gradient(#e8125f, #e8125f) center / 100% 32% no-repeat,
+    linear-gradient(#e8125f, #e8125f) center / 32% 100% no-repeat; }
+  .domain { font-size: 22px; font-weight: 500; letter-spacing: 0.04em; color: #55536b; }
 </style>
 </head>
 <body>
-  <div class="blob rose"></div>
-  <div class="blob navy"></div>
-  <div class="blob rose2"></div>
-  <div class="blob navy2"></div>
-
-  <svg class="heart" viewBox="0 0 64 64" aria-hidden="true">
-    <path d="M32 60 L9.33 27.43 A13 13 0 1 1 32 15 A13 13 0 1 1 54.67 27.43 Z"
-          fill="none" stroke="#e8125f" stroke-width="2.4" stroke-linejoin="round"/>
-  </svg>
+  <div class="frame"></div>
+  <svg class="cross" viewBox="0 0 30 30" aria-hidden="true"><path d="${crossPath}" fill="#f9578a"/></svg>
+  <div class="medallion"><img src="${mark}" alt=""></div>
 
   <main class="content">
     <img class="logo" src="${logo}" alt="Canvita">
+    <p class="eyebrow">Ambulanter Pflegedienst in ${esc(site.address.city)}</p>
     <h1>${headline}</h1>
-    <p class="sub">Ambulanter Pflegedienst in ${esc(site.address.city)}</p>
     <div class="row">
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        ${esc(site.phone.display)}
-      </span>
+      <span class="phone">${esc(site.phone.display)}</span>
+      <span class="sep" aria-hidden="true"></span>
       <span class="domain">${esc(domain)}</span>
     </div>
   </main>
@@ -160,17 +155,18 @@ try {
   const failed = loaded.filter((l) => !l.endsWith('loaded'));
   if (failed.length) throw new Error(`Schriften nicht geladen: ${failed.join(', ')}`);
 
-  // Sicherheitsprüfung: nichts darf über den Bildrand hinauslaufen
+  // Sicherheitsprüfung: nichts darf über den Bildrand hinauslaufen oder Kreuz/Medaillon berühren
   const overflow = await page.evaluate(() => {
-    const els = document.querySelectorAll('.content *');
-    return [...els]
+    const deco = [...document.querySelectorAll('.cross, .medallion')].map((el) => el.getBoundingClientRect());
+    const hits = (r) => deco.some((d) => r.left < d.right + 24 && d.left - 24 < r.right && r.top < d.bottom && d.top < r.bottom);
+    return [...document.querySelectorAll('.content *')]
       .filter((el) => {
         const r = el.getBoundingClientRect();
-        return r.right > window.innerWidth - 40 || r.bottom > window.innerHeight - 30;
+        return r.right > window.innerWidth - 60 || r.bottom > window.innerHeight - 40 || hits(r);
       })
       .map((el) => el.className || el.tagName);
   });
-  if (overflow.length) console.warn(`Warnung: Elemente nahe am Rand/abgeschnitten: ${overflow.join(', ')}`);
+  if (overflow.length) console.warn(`Warnung: Elemente nahe am Rand oder an der Dekoration: ${overflow.join(', ')}`);
 
   await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
 } finally {

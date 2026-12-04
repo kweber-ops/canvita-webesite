@@ -20,9 +20,11 @@ if (dialogs.length > 0 && supported) {
     history.replaceState(history.state, '', pageUrl(`#${dialog.id}`));
   };
 
+  // „Details ansehen“ und alle anderen Links auf #leistung-… dieser Seite (z. B. im Footer)
   document.addEventListener('click', (event) => {
-    const opener = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-dialog-open]');
-    if (!opener) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const opener = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="#leistung-"]');
+    if (!opener || opener.origin !== location.origin || opener.pathname !== location.pathname) return;
     const dialog = byHash(opener.hash);
     if (!dialog) return;
     event.preventDefault();

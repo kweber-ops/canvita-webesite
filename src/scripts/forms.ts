@@ -64,10 +64,11 @@ function setBusy(form: HTMLFormElement, busy: boolean) {
   if (!button) return;
   button.disabled = busy;
   button.setAttribute('aria-busy', String(busy));
-  button.querySelector('[data-submit-idle]')?.classList.toggle('hidden', busy);
-  const busyLabel = button.querySelector('[data-submit-busy]');
-  busyLabel?.classList.toggle('hidden', !busy);
-  busyLabel?.classList.toggle('inline-flex', busy);
+  // hidden-Attribut statt Klasse: wirkt immer (Preflight setzt display:none !important)
+  const idleLabel = button.querySelector<HTMLElement>('[data-submit-idle]');
+  const busyLabel = button.querySelector<HTMLElement>('[data-submit-busy]');
+  if (idleLabel) idleLabel.hidden = busy;
+  if (busyLabel) busyLabel.hidden = !busy;
 }
 
 function showSendError(form: HTMLFormElement, visible: boolean) {

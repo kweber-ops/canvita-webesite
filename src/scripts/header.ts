@@ -1,16 +1,9 @@
 /**
- * Header: Schatten beim Scrollen, Mobilmenü, Sprachauswahl und aktive Navigation.
+ * Header: Mobilmenü, Sprachauswahl und aktive Navigation.
  */
 const header = document.querySelector<HTMLElement>('[data-header]');
 
 if (header) {
-  // Schatten, sobald gescrollt wurde
-  const updateScrolled = () => {
-    header.dataset.scrolled = String(window.scrollY > 8);
-  };
-  updateScrolled();
-  window.addEventListener('scroll', updateScrolled, { passive: true });
-
   // Mobilmenü
   const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = header.querySelector<HTMLElement>('[data-mobile-menu]');
@@ -31,6 +24,12 @@ if (header) {
 
   menu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Menü schließen, sobald der Tastaturfokus den Header verlässt (nicht beim Wechsel zum Menü-Knopf)
+  header.addEventListener('focusout', (event) => {
+    const next = (event as FocusEvent).relatedTarget as Node | null;
+    if (next && !header.contains(next) && toggle?.getAttribute('aria-expanded') === 'true') setMenu(false);
   });
 
   // Sprachauswahl (Desktop)

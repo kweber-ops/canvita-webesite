@@ -11,11 +11,12 @@
     "check": "astro check",
     "check:forms": "node scripts/check-forms.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "og-image": "node scripts/make-og-image.mjs"
+    "og-image": "node scripts/make-og-image.mjs",
+    "fonts:tr": "bash scripts/make-tr-fonts.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/cormorant-garamond": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@lucide/astro": "^1.87.0",
     "@tailwindcss/vite": "^4.3.5",

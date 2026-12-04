@@ -1,6 +1,7 @@
 ---
 import { CircleCheckBig, ArrowLeft, Phone } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Ornament from '../components/Ornament.astro';
 import { site } from '../config/site';
 import { localizePath, useTranslations, type Lang } from '../i18n/utils';
 
@@ -14,23 +15,23 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t.meta.thanks.title} description={t.meta.thanks.description} path="/danke/" noindex>
-  <section class="relative overflow-hidden bg-linear-to-b from-cream-100 to-cream-50 pt-36 pb-24 lg:pt-44 lg:pb-32">
-    <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full glow-rose"></div>
-    <div class="container-page relative">
-      <div class="card mx-auto max-w-xl p-8 text-center sm:p-12">
-        <span class="icon-badge mx-auto h-16 w-16 rounded-full bg-rose-50 text-rose-600">
-          <CircleCheckBig size={32} aria-hidden="true" />
+  <section class="bg-cream-100 pt-36 pb-24 lg:pt-44 lg:pb-32">
+    <div class="container-page">
+      <div class="mx-auto max-w-xl text-center">
+        <span class="medallion mx-auto h-20 w-20 text-rose-600">
+          <CircleCheckBig size={34} stroke-width={1.4} aria-hidden="true" />
         </span>
-        <h1 class="heading-lg mt-6">{t.thanks.title}</h1>
-        <p class="lead mt-4">{t.thanks.text}</p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <h1 class="heading-xl mt-8">{t.thanks.title}</h1>
+        <p class="lead mt-6">{t.thanks.text}</p>
+        <Ornament class="mt-10" />
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <a href={localizePath('/', lang)} class="btn btn-primary">
-            <ArrowLeft size={18} aria-hidden="true" />
+            <ArrowLeft size={17} aria-hidden="true" />
             {t.thanks.back}
           </a>
           <a href={site.phone.href} class="btn btn-secondary" aria-label={`${t.a11y.callUs}: ${site.phone.display}`}>
-            <Phone size={18} aria-hidden="true" class="text-rose-600" />
-            {site.phone.display}
+            <Phone size={17} aria-hidden="true" class="text-rose-600" />
+            <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
           </a>
         </div>
       </div>

@@ -1,6 +1,7 @@
 ---
 import { House, Phone } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Ornament from '../components/Ornament.astro';
 import { site } from '../config/site';
 ---
 
@@ -12,23 +13,23 @@ import { site } from '../config/site';
   multilingual={false}
   noindex
 >
-  <section class="relative overflow-hidden bg-linear-to-b from-cream-100 to-cream-50 pt-36 pb-24 lg:pt-44 lg:pb-32">
-    <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full glow-rose"></div>
-    <div class="container-page relative">
-      <div class="card mx-auto max-w-xl p-8 text-center sm:p-12">
-        <p class="font-display text-7xl font-semibold text-rose-600" style="font-variation-settings: 'SOFT' 100">404</p>
-        <h1 class="heading-lg mt-4">Diese Seite gibt es leider nicht.</h1>
-        <p class="lead mt-4">Vielleicht hat sich die Adresse geändert. Wir helfen Ihnen gern weiter.</p>
-        <p class="mt-3 text-sm" lang="en">Page not found – <a href="/en/" class="link">go to the English homepage</a>.</p>
+  <section class="bg-cream-100 pt-36 pb-24 lg:pt-44 lg:pb-32">
+    <div class="container-page">
+      <div class="mx-auto max-w-xl text-center">
+        <p class="font-display text-[6rem] leading-none font-semibold text-rose-600 italic">404</p>
+        <h1 class="heading-lg mt-6">Diese Seite gibt es leider nicht.</h1>
+        <p class="lead mt-5">Vielleicht hat sich die Adresse geändert. Wir helfen Ihnen gern weiter.</p>
+        <Ornament class="mt-9" />
+        <p class="mt-8 text-sm" lang="en">Page not found – <a href="/en/" class="link">go to the English homepage</a>.</p>
         <p class="mt-1 text-sm" lang="tr">Sayfa bulunamadı – <a href="/tr/" class="link">Türkçe ana sayfaya gidin</a>.</p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <a href="/" class="btn btn-primary">
-            <House size={18} aria-hidden="true" />
+            <House size={17} aria-hidden="true" />
             Zur Startseite
           </a>
           <a href={site.phone.href} class="btn btn-secondary" aria-label={`Jetzt anrufen: ${site.phone.display}`}>
-            <Phone size={18} aria-hidden="true" class="text-rose-600" />
-            {site.phone.display}
+            <Phone size={17} aria-hidden="true" class="text-rose-600" />
+            <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
           </a>
         </div>
       </div>

@@ -32,6 +32,7 @@ export const en: Dictionary = {
     callUs: 'Call now',
     external: 'opens in a new tab',
     required: 'required',
+    pauseAnimation: 'Pause animation',
   },
 
   nav: {
@@ -52,11 +53,9 @@ export const en: Dictionary = {
     ctaPrimary: 'Ask for advice',
     badges: ['On call 24/7', 'Qualified nurses', 'Advice in your home'],
     claim: 'Care with heart and trust',
-    scrollHint: 'Continue to our services',
   },
 
   services: {
-    eyebrow: 'Services',
     title: 'Our services',
     lead: 'Everything you need to live independently at home.',
     more: 'View details',
@@ -157,7 +156,6 @@ export const en: Dictionary = {
   },
 
   about: {
-    eyebrow: 'About us',
     title: 'Professional care with heart',
     text: 'Canvita is your home care service in Krefeld. Our qualified team gives people compassionate, reliable support – for a dignified life in their own home.',
     values: [
@@ -180,7 +178,6 @@ export const en: Dictionary = {
   },
 
   vision: {
-    eyebrow: 'Vision & mission',
     title: 'Our values for a dignified life',
     vision: {
       title: 'Our vision',
@@ -193,7 +190,6 @@ export const en: Dictionary = {
   },
 
   contact: {
-    eyebrow: 'Contact',
     title: 'Get in touch',
     lead: 'We are happy to advise you – personally and with no obligation.',
     phoneLabel: 'Call us',
@@ -211,6 +207,8 @@ export const en: Dictionary = {
       loading: 'Loading map…',
       error: 'The map could not be loaded.',
       markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
     },
     formTitle: 'Write to us',
     formIntro: 'We will reply within 24 hours.',

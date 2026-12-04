@@ -33,6 +33,7 @@ export const de = {
     callUs: 'Jetzt anrufen',
     external: 'öffnet in neuem Tab',
     required: 'Pflichtfeld',
+    pauseAnimation: 'Animation anhalten',
   },
 
   nav: {
@@ -53,11 +54,9 @@ export const de = {
     ctaPrimary: 'Beratung anfragen',
     badges: ['Rund um die Uhr erreichbar', 'Examinierte Pflegekräfte', 'Beratung bei Ihnen zuhause'],
     claim: 'Pflege mit Herz und Vertrauen',
-    scrollHint: 'Weiter zu unseren Leistungen',
   },
 
   services: {
-    eyebrow: 'Leistungen',
     title: 'Unsere Leistungen',
     lead: 'Alles, was es für ein selbstbestimmtes Leben zu Hause braucht.',
     more: 'Details ansehen',
@@ -158,7 +157,6 @@ export const de = {
   },
 
   about: {
-    eyebrow: 'Über uns',
     title: 'Professionelle Pflege mit Herz',
     text: 'Canvita ist Ihr ambulanter Pflegedienst in Krefeld. Unser qualifiziertes Team begleitet Menschen einfühlsam und zuverlässig – für ein würdevolles Leben im eigenen Zuhause.',
     values: [
@@ -181,7 +179,6 @@ export const de = {
   },
 
   vision: {
-    eyebrow: 'Vision & Mission',
     title: 'Unsere Werte für ein würdevolles Leben',
     vision: {
       title: 'Unsere Vision',
@@ -194,7 +191,6 @@ export const de = {
   },
 
   contact: {
-    eyebrow: 'Kontakt',
     title: 'Kontaktieren Sie uns',
     lead: 'Wir beraten Sie gern – persönlich und unverbindlich.',
     phoneLabel: 'Rufen Sie uns an',
@@ -212,6 +208,8 @@ export const de = {
       loading: 'Karte wird geladen …',
       error: 'Die Karte konnte nicht geladen werden.',
       markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
+      zoomIn: 'Vergrößern',
+      zoomOut: 'Verkleinern',
     },
     formTitle: 'Schreiben Sie uns',
     formIntro: 'Wir melden uns innerhalb von 24 Stunden bei Ihnen.',

@@ -23,11 +23,17 @@ const t = useTranslations(lang);
 
 /*
  * Nur die wichtigsten Schriftdateien vorladen (lateinischer Zeichensatz):
- * Fraunces normal + kursiv (Überschriften) und Inter (Fließtext).
- * Die Reihenfolge entspricht den Varianten in astro.config.mjs (Index 0 = latin, Fraunces Index 2 = latin kursiv).
- * Erweiterte Zeichen (z. B. Türkisch) lädt der Browser bei Bedarf automatisch nach.
+ * Cormorant Garamond normal + kursiv (Überschriften) und Inter (Fließtext).
+ * Die Reihenfolge entspricht den Varianten in astro.config.mjs:
+ * Cormorant 0 = latin, 1 = latin-ext, 2 = latin kursiv, 3 = latin-ext kursiv, 4 = türkisch, 5 = türkisch kursiv;
+ * Inter 0 = latin, 1 = latin-ext, 2 = türkisch.
+ * Türkische Seiten laden zusätzlich die kleinen Dateien mit Ğ ğ İ Ş ş vor (je unter 4 KB). Sonst würde der
+ * Browser sie erst nach dem Layout entdecken.
+ * Weitere erweiterte Zeichen (z. B. in Formulareingaben) lädt der Browser bei Bedarf automatisch nach.
  */
-const preloadFonts = [fontData['--font-fraunces']?.[0], fontData['--font-fraunces']?.[2], fontData['--font-inter']?.[0]]
+const cormorant = fontData['--font-cormorant'] ?? [];
+const inter = fontData['--font-inter'] ?? [];
+const preloadFonts = [cormorant[0], cormorant[2], inter[0], ...(lang === 'tr' ? [cormorant[4], cormorant[5], inter[2]] : [])]
   .map((font) => font?.src.find((src) => src.url.endsWith('.woff2'))?.url)
   .filter((url): url is string => Boolean(url));
 ---
@@ -43,7 +49,7 @@ const preloadFonts = [fontData['--font-fraunces']?.[0], fontData['--font-fraunce
     </script>
     {preloadFonts.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
     <Font cssVariable="--font-inter" />
-    <Font cssVariable="--font-fraunces" />
+    <Font cssVariable="--font-cormorant" />
     <Seo
       lang={lang}
       title={title}
@@ -63,7 +69,7 @@ const preloadFonts = [fontData['--font-fraunces']?.[0], fontData['--font-fraunce
   <body class="min-h-dvh">
     <a
       href="#main"
-      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-navy-700 px-5 py-3 font-semibold text-white shadow-lift transition focus:translate-y-0"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-xs bg-navy-800 px-5 py-3 font-semibold text-white transition focus:translate-y-0"
     >
       {t.a11y.skipToContent}
     </a>
@@ -71,7 +77,7 @@ const preloadFonts = [fontData['--font-fraunces']?.[0], fontData['--font-fraunce
     <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} path={multilingual ? path : '/'} />
     <script>
       import '../scripts/reveal';
     </script>

@@ -50,11 +50,18 @@ npm run preview
 
 **Social Media:** In `src/config/site.ts` unter `social` die echten Profil-Adressen eintragen. Leere Einträge werden nicht angezeigt.
 
-## Gestaltung ohne Fotos
+## Gestaltung
 
-Wie das Original kommt die Seite ohne Fotos aus. Für die Bildsprache sorgen das Logo-Zeichen (Herz mit Haus), ein dezentes Pflegekreuz im Hero und Icons von Lucide. Beide Hero-Elemente schlagen langsam wie ein Herz; bei „Bewegung reduzieren“ im Betriebssystem stehen sie still.
+Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fließtext in **Inter**. Navy trägt Text und Buttons, das Logo-Pink setzt nur Akzente. Statt Karten mit Schatten gibt es feine Haarlinien, fast eckige Formen und kleine Pflegekreuze als Ornament.
 
-Sollen später echte Teamfotos dazukommen, ist das jederzeit möglich. Echte Fotos vom eigenen Team wirken am persönlichsten, Stockfotos dürfen nie als „unser Team“ beschriftet werden.
+**Hero:** Links hinter der Überschrift pulsiert ein rosa Pflegekreuz, rechts etwas tiefer das Logo im runden Medaillon. Der Herzschlag stammt aus dem „Heartbeat Effect Button“ von 21st.dev (`@keyframes heartbeat` in `src/styles/global.css`). Auf Handy und Tablet sitzen beide kleiner in den Ecken.
+
+- Das Kreuz ist bewusst rosa und abgerundet. Ein rotes Kreuz auf weißem Grund ist als Rotkreuz-Emblem geschützt und darf nicht verwendet werden.
+- Unten links im Hero hält ein kleiner Knopf die Animation an (Barrierefreiheit, WCAG 2.2.2).
+- Bei „Bewegung reduzieren“ im Betriebssystem steht alles still und der Knopf wird ausgeblendet.
+- Außerhalb des sichtbaren Bereichs pausiert die Animation, um Akku zu sparen.
+
+**Ohne Fotos:** Wie das Original kommt die Seite ohne Fotos aus. Sollen später echte Teamfotos dazukommen, ist das jederzeit möglich. Echte Fotos vom eigenen Team wirken am persönlichsten, Stockfotos dürfen nie als „unser Team“ beschriftet werden.
 
 ## Netlify einrichten
 
@@ -99,12 +106,13 @@ Sollen später echte Teamfotos dazukommen, ist das jederzeit möglich. Echte Fot
 | `npm run check:forms` | Vergleicht die Formularfelder im Build mit `public/__forms.html`              |
 | `npm run icons`       | Erzeugt Favicons und App-Icons aus `src/assets/brand/canvita-mark.png`         |
 | `npm run og-image`    | Erzeugt das Vorschaubild für Social Media (`public/og-image.jpg`)             |
+| `npm run fonts:tr`    | Erzeugt die kleinen Schriftdateien mit Ğ ğ İ Ş ş in `src/assets/fonts/`. Nur nach einem Update der Schriftpakete nötig; braucht Python mit `pip install fonttools brotli` |
 
 ## Technik
 
 - [Astro](https://astro.build) 7 (statischer Build) mit eingebauter Mehrsprachigkeit
 - [Tailwind CSS](https://tailwindcss.com) 4
 - Icons: [Lucide](https://lucide.dev); Social-Media-Logos: [Simple Icons](https://simpleicons.org) (CC0)
-- Schriften selbst gehostet (Fraunces, Inter) – keine Verbindung zu Google Fonts
+- Schriften selbst gehostet (Cormorant Garamond, Inter) – keine Verbindung zu Google Fonts. Türkische Seiten laden für Ğ ğ İ Ş ş eigene Mini-Dateien (je unter 4 KB) statt der großen Zeichensatz-Erweiterungen (siehe `astro.config.mjs`).
 - Karte: [Leaflet](https://leafletjs.com) + OpenStreetMap, wird erst nach Klick geladen
 - Kaum JavaScript: Menü, Sprachauswahl, Leistungs-Dialoge, Formulare und Karte (Vanilla JS)

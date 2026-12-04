@@ -1,14 +1,15 @@
 @import 'tailwindcss';
 
 /*
- * Design-Tokens – Farben aus dem Canvita-Logo
- * Navy  = Haus im Logo  → Vertrauen, Struktur, Professionalität
- * Rosé  = Herz im Logo  → Nähe, Wärme, Handlungsaufforderung
- * Creme = warme, ruhige Flächen statt kühlem Blau-Weiß
+ * Design-Tokens – Farben aus dem Canvita-Logo, klassisch-ruhig eingesetzt
+ * Navy  = Haus im Logo  → Text, Struktur, Buttons (Vertrauen, Professionalität)
+ * Rosé  = Herz im Logo  → nur als Akzent: Pflegekreuz, Herzschlag, Kursivwort, feine Linien (Nähe)
+ * Elfenbein/Weiß        → ruhige Flächen
+ * Formen: fast eckig, Haarlinien statt Schatten.
  */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Garamond, Georgia, serif;
 
   --color-navy-50: #f4f3fb;
   --color-navy-100: #e7e6f6;
@@ -38,25 +39,59 @@
   --color-cream-200: #f5efe5;
   --color-cream-300: #ebe0cf;
 
-  --color-ink: #1d1b3a;
+  --color-ink: #1b1a36;
   --color-muted: #55536b;
 
-  --radius-4xl: 2rem;
+  /* Haarlinien */
+  --color-line: rgb(29 27 58 / 0.12);
+  --color-line-strong: rgb(29 27 58 / 0.24);
 
-  --shadow-soft: 0 1px 2px rgb(29 27 58 / 0.04), 0 10px 30px -10px rgb(29 27 58 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(29 27 58 / 0.05), 0 22px 44px -16px rgb(29 27 58 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(29 27 58 / 0.04), 0 10px 28px -14px rgb(29 27 58 / 0.2);
+  --shadow-lift: 0 30px 70px -30px rgb(17 15 54 / 0.5);
+}
 
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
+/* Herzschlag – Keyframes 1:1 nach „Heartbeat Effect Button“ (21st.dev, shadcnspace) */
+@keyframes heartbeat {
+  0% {
+    box-shadow: 0 0 0 0 var(--heartbeat-color, rgb(232 18 95 / 0.5));
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--heartbeat-ring, 7px) transparent;
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-12px) rotate(3deg);
-    }
+/*
+ * Dieselbe Bewegung für das Kreuz (SVG): Größe pulsiert wie oben, der Ring ist die Kontur des Pfads.
+ * Eine Kontur statt zwei Schatten – so entstehen an den Innenecken keine dunkleren Überlagerungen.
+ */
+@keyframes heartbeat-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes heartbeat-stroke {
+  0% {
+    stroke: var(--heartbeat-color, rgb(232 18 95 / 0.5));
+    stroke-width: 0;
+  }
+  50% {
+    stroke: transparent;
+    stroke-width: calc(var(--heartbeat-ring, 7px) * 2);
+  }
+  100% {
+    stroke: transparent;
+    stroke-width: 0;
   }
 }
 
@@ -66,6 +101,8 @@
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Cormorant hat standardmäßig Mediävalziffern – für Telefonnummern & Co. gleich hohe Ziffern */
+    font-variant-numeric: lining-nums;
   }
 
   body {
@@ -93,13 +130,20 @@
     @apply bg-rose-100 text-navy-900;
   }
 
-  /* Weiche Variante der Fraunces (Achse "SOFT") für alle Display-Überschriften */
-  .font-display {
-    font-variation-settings: 'SOFT' 100;
+  :focus-visible {
+    @apply rounded-xs outline-2 outline-offset-2 outline-navy-700;
   }
 
-  :focus-visible {
-    @apply rounded-sm outline-2 outline-offset-2 outline-navy-700;
+  /* Lange deutsche Wörter in Überschriften auf schmalen Bildschirmen trennen statt überlaufen */
+  @media (max-width: 639.98px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+      overflow-wrap: break-word;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -109,8 +153,7 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation: none !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -121,39 +164,66 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
   }
 
+  /* Label über Überschriften: kleine Versalien mit Haarlinie (zentriert: Linie links und rechts) */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-rose-600 uppercase;
+    @apply inline-flex items-center gap-3 text-[0.8125rem] leading-tight font-semibold tracking-[0.2em] text-navy-700 uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow-center::after {
+    content: '';
+    @apply h-px w-8 shrink-0 bg-rose-500;
   }
 
   .heading-xl {
-    @apply font-display text-[2.6rem] leading-[1.06] font-semibold tracking-[-0.02em] sm:text-5xl lg:text-[4rem];
-    font-variation-settings: 'SOFT' 100;
+    @apply font-display text-[2.9rem] leading-[1.08] font-semibold tracking-[-0.01em] sm:text-[3.6rem] lg:text-[4.6rem];
   }
 
   .heading-lg {
-    @apply font-display text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.015em] sm:text-[2.75rem];
-    font-variation-settings: 'SOFT' 100;
+    @apply font-display text-[2.4rem] leading-[1.1] font-semibold tracking-[-0.01em] sm:text-[3.1rem];
   }
 
   .lead {
     @apply text-lg leading-relaxed text-muted sm:text-xl;
   }
 
-  /* Buttons: immer "btn" + Variante, z. B. class="btn btn-primary" */
-  .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold whitespace-nowrap transition duration-200 ease-out select-none focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-70;
+  /* Pflegekreuz (gleichschenklig) als kleines Zeichen – Größe über h-/w-Klassen, Farbe über text-* */
+  .care-cross {
+    display: inline-block;
+    flex-shrink: 0;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 32% no-repeat,
+      linear-gradient(currentColor, currentColor) center / 32% 100% no-repeat;
   }
 
-  .btn-primary {
-    @apply bg-rose-600 text-white shadow-[0_10px_24px_-10px_rgb(207_13_83/0.7)] hover:-translate-y-0.5 hover:bg-rose-700 active:translate-y-0;
+  /* Ornament: Haarlinie – Pflegekreuz – Haarlinie */
+  .ornament {
+    @apply flex items-center justify-center gap-4 text-rose-500;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px w-14 bg-current opacity-45;
+  }
+
+  /* Buttons: immer "btn" + Variante, z. B. class="btn btn-primary" */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xs px-7 py-3 text-center text-sm leading-tight font-semibold tracking-[0.12em] uppercase transition-colors duration-200 select-none focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .btn-primary,
+  .btn-navy {
+    @apply bg-navy-800 text-white hover:bg-navy-950;
   }
 
   .btn-secondary {
-    @apply border-2 border-navy-700/15 bg-white text-navy-800 hover:-translate-y-0.5 hover:border-navy-700/35 hover:bg-navy-50 active:translate-y-0;
+    @apply border border-navy-800/35 bg-white/70 text-navy-900 hover:border-navy-800 hover:bg-white;
   }
 
-  .btn-navy {
-    @apply bg-navy-700 text-white hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0;
+  /* Kleiner Textlink in Versalien, z. B. „Details ansehen →“ */
+  .link-caps {
+    @apply inline-flex items-center gap-2 text-[0.8125rem] font-semibold tracking-[0.14em] text-navy-800 uppercase transition-colors hover:text-rose-700;
   }
 
   .link {
@@ -161,11 +231,7 @@
   }
 
   .card {
-    @apply rounded-3xl border border-navy-900/[0.06] bg-white shadow-soft;
-  }
-
-  .icon-badge {
-    @apply inline-flex shrink-0 items-center justify-center rounded-2xl;
+    @apply rounded-sm border border-line bg-white;
   }
 
   /* Formulare */
@@ -173,8 +239,9 @@
     @apply mb-1.5 block text-sm font-semibold text-ink;
   }
 
+  /* Rahmen mit mind. 3:1 Kontrast (WCAG 1.4.11), Fokus deutlich sichtbar */
   .field {
-    @apply block w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgb(29_27_58/0.04)] transition placeholder:text-muted/60 hover:border-navy-900/30 focus:border-navy-700 focus:ring-4 focus:ring-navy-700/10 focus:outline-none;
+    @apply block w-full rounded-xs border border-navy-900/50 bg-white px-4 py-3 text-base text-ink transition placeholder:text-muted/70 hover:border-navy-900/75 focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 focus:outline-none;
   }
 
   .field[aria-invalid='true'] {
@@ -189,26 +256,51 @@
     @apply flex items-start gap-1.5;
   }
 
-  /* Weiche Farbflächen als Verlauf – deutlich günstiger zu rendern als filter: blur() */
-  .glow-rose {
-    background: radial-gradient(closest-side, rgb(255 199 216 / 0.6), rgb(255 199 216 / 0));
+  /*
+   * Herzschlag (Keyframes oben) – Farbe, Ringbreite, Dauer und Versatz per CSS-Variable.
+   * Läuft nur, wenn „Bewegung reduzieren“ aus ist; pausiert per Knopf oder außerhalb des Sichtbereichs.
+   */
+  .hero-cross {
+    overflow: visible;
+    --heartbeat-color: rgb(249 87 138 / 0.5);
   }
 
-  .glow-navy {
-    background: radial-gradient(closest-side, rgb(208 205 238 / 0.65), rgb(208 205 238 / 0));
+  .hero-cross path {
+    fill: var(--color-rose-400);
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    vector-effect: non-scaling-stroke;
   }
 
-  .glow-rose-dark {
-    background: radial-gradient(closest-side, rgb(232 18 95 / 0.28), rgb(232 18 95 / 0));
+  @media (prefers-reduced-motion: no-preference) {
+    .heartbeat {
+      animation: heartbeat var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
+
+    .hero-cross {
+      animation: heartbeat-scale var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
+
+    .hero-cross path {
+      animation: heartbeat-stroke var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
   }
 
-  .glow-navy-dark {
-    background: radial-gradient(closest-side, rgb(93 86 179 / 0.45), rgb(93 86 179 / 0));
+  /* Außerhalb des Sichtbereichs: nur pausieren (läuft beim Zurückscrollen nahtlos weiter) */
+  [data-heartbeat-offscreen] :is(.heartbeat, .hero-cross, .hero-cross path) {
+    animation-play-state: paused;
   }
 
-  .dot-pattern {
-    background-image: radial-gradient(rgb(42 37 128 / 0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
+  /* Per Knopf angehalten: Ruhezustand, damit kein halber Ring stehen bleibt */
+  [data-heartbeat-paused] :is(.heartbeat, .hero-cross, .hero-cross path) {
+    animation: none;
+  }
+
+  /* Logo-Medaillon */
+  .medallion {
+    @apply grid place-items-center rounded-full border border-line bg-white;
   }
 }
 
@@ -216,10 +308,10 @@
 @layer utilities {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -236,9 +328,42 @@
   }
 }
 
+/* Ohne JavaScript: Schalter ausblenden, die nur mit JavaScript funktionieren */
+html:not(.js) [data-js-only] {
+  display: none !important;
+}
+
+/* Druckansicht: alles sichtbar, nichts animiert */
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .heartbeat,
+  .hero-cross,
+  .hero-cross path,
+  [data-heartbeat-toggle] {
+    animation: none !important;
+  }
+
+  [data-heartbeat-toggle] {
+    display: none !important;
+  }
+
+  [data-header] {
+    position: static !important;
+  }
+}
+
 /* Native Dialoge (Leistungsdetails) */
 dialog.service-dialog {
-  @apply m-auto max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-hidden rounded-4xl border-0 bg-white p-0 text-muted shadow-lift;
+  @apply m-auto max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-hidden rounded-sm border-0 bg-white p-0 text-muted shadow-lift;
+}
+
+/* Beim Öffnen liegt der Fokus auf dem Dialog selbst – kein Rahmen um das ganze Fenster */
+dialog.service-dialog:focus-visible {
+  outline: none;
 }
 
 dialog.service-dialog::backdrop {
@@ -286,6 +411,10 @@ html:has(dialog.service-dialog[open]) {
 /* Leaflet-Karte im Markenlook */
 .canvita-map .leaflet-control-attribution {
   @apply text-[11px];
+}
+
+.canvita-map .leaflet-bar {
+  @apply rounded-xs;
 }
 
 .canvita-map .leaflet-bar a {

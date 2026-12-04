@@ -46,8 +46,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-map-consent]'))
       container.hidden = false;
       placeholder.hidden = true;
 
-      const map = L.map(container, { scrollWheelZoom: false }).setView([lat, lng], 16);
+      const map = L.map(container, { scrollWheelZoom: false, zoomControl: false }).setView([lat, lng], 16);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      // Zoom-Knöpfe mit übersetzten Beschriftungen (Leaflet setzt title und aria-label)
+      L.control
+        .zoom({ zoomInTitle: root.dataset.zoomIn ?? 'Zoom in', zoomOutTitle: root.dataset.zoomOut ?? 'Zoom out' })
+        .addTo(map);
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
