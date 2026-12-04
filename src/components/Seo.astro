@@ -1,0 +1,94 @@
+---
+import { site } from '../config/site';
+import { alternateUrls, langs, localizePath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Sprachneutraler Pfad, z. B. "/" oder "/karriere/bewerbung/" */
+  path: string;
+  /** hreflang-Links für alle Sprachen ausgeben (nur wenn es die Seite in allen Sprachen gibt) */
+  alternates?: boolean;
+  noindex?: boolean;
+  /** Strukturierte Daten (Organisation) einbinden */
+  schema?: boolean;
+}
+
+const { lang, title, description, path, alternates = true, noindex = false, schema = false } = Astro.props;
+const t = useTranslations(lang);
+const siteUrl = Astro.site ?? new URL(site.url);
+const canonical = new URL(localizePath(path, lang), siteUrl).href;
+const alts = alternates ? alternateUrls(path, siteUrl) : [];
+const xDefault = alts.find((a) => a.lang === 'de')?.href;
+// Vorschaubild je Sprache (npm run og-image erzeugt alle drei)
+const ogImage = new URL(lang === 'de' ? '/og-image.jpg' : `/og-image-${lang}.jpg`, siteUrl).href;
+/** Weiche Trennstellen (\u00ad) gehören nicht in strukturierte Daten */
+const plain = (text: string) => text.replaceAll('\u00ad', '');
+const otherLocales = langs.filter((l) => l !== lang).map((l) => useTranslations(l).meta.ogLocale);
+
+const jsonLd = schema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalBusiness',
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.legalName,
+      slogan: t.hero.claim,
+      description: t.meta.home.description,
+      url: new URL(localizePath('/', lang), siteUrl).href,
+      logo: new URL('/brand/canvita-logo.png', siteUrl).href,
+      image: ogImage,
+      telephone: site.phone.international,
+      faxNumber: site.fax.international,
+      email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address.street,
+        postalCode: site.address.zip,
+        addressLocality: site.address.city,
+        addressRegion: site.address.region,
+        addressCountry: site.address.country,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: site.geo.lat,
+        longitude: site.geo.lng,
+      },
+      areaServed: { '@type': 'City', name: site.address.city },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: plain(t.services.title),
+        itemListElement: t.services.items.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: plain(item.title), description: plain(item.teaser) },
+        })),
+      },
+    }
+  : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+{alts.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={t.meta.ogLocale} />
+{alternates && otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} – ${t.hero.claim}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}

@@ -1,0 +1,12 @@
+---
+import Home from '../../views/Home.astro';
+import { prefixedLangs, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return prefixedLangs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Home lang={lang} />

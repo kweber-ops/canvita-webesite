@@ -1,0 +1,49 @@
+---
+import { Phone } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ApplicationForm from '../components/ApplicationForm.astro';
+import { site } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = t.career;
+---
+
+<BaseLayout lang={lang} title={t.meta.career.title} description={t.meta.career.description} path="/karriere/bewerbung/">
+  <section class="border-b border-line bg-cream-100 pt-32 pb-14 sm:pt-36 sm:pb-16 lg:pt-44 lg:pb-20">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow eyebrow-center">{c.eyebrow}</p>
+        <h1 class="heading-xl mt-7">{c.title}</h1>
+        <p class="lead mx-auto mt-6 max-w-xl">{c.lead}</p>
+
+        <p class="mt-8 flex flex-col items-center gap-1.5 sm:flex-row sm:justify-center sm:gap-3">
+          <span>{c.questions}</span>
+          <a
+            href={site.phone.href}
+            class="inline-flex items-center gap-2 font-semibold whitespace-nowrap text-navy-800 underline decoration-rose-400 underline-offset-[6px] transition-colors hover:text-rose-700"
+          >
+            <Phone size={16} aria-hidden="true" class="text-rose-600" />
+            {site.phone.display}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-50 py-14 sm:py-16 lg:py-20">
+    <div class="container-page">
+      <div class="card mx-auto max-w-3xl p-6 sm:p-8 lg:p-10">
+        <h2 class="font-display text-[1.9rem] leading-tight font-semibold">{c.formTitle}</h2>
+        <div class="mt-8">
+          <ApplicationForm lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

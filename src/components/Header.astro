@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import { Menu, X, Phone } from '@lucide/astro';
+import logo from '../assets/brand/canvita-logo.png';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { site } from '../config/site';
+import { languages, langs, localizePath, sectionHref, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Sprachneutraler Pfad der aktuellen Seite (für den Sprachwechsel) */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+/** Auf den Karriere-Seiten ist „Karriere“ der aktuelle Menüpunkt (auch ohne JavaScript). */
+const onCareerPage = path.startsWith('/karriere/');
+const currentAttrs = (section: string) =>
+  section === 'career' && onCareerPage ? { 'aria-current': 'page' as const, 'data-active': 'true' } : {};
+
+const navItems = [
+  { href: sectionHref('home', lang), label: t.nav.home, section: 'home' },
+  { href: sectionHref('services', lang), label: t.nav.services, section: 'services' },
+  { href: sectionHref('about', lang), label: t.nav.about, section: 'about' },
+  { href: sectionHref('vision-mission', lang), label: t.nav.vision, section: 'vision-mission' },
+  { href: sectionHref('contact', lang), label: t.nav.contact, section: 'contact' },
+  { href: localizePath('/karriere/bewerbung/', lang), label: t.nav.career, section: 'career' },
+];
+---
+
+<header
+  data-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-line bg-white"
+>
+  <div class="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:h-20 lg:px-8">
+    <a href={localizePath('/', lang)} class="-ml-1 flex shrink-0 items-center rounded-xs p-1">
+      <Image
+        src={logo}
+        alt={t.a11y.homeLink}
+        width={372}
+        height={96}
+        loading="eager"
+        fetchpriority="high"
+        class="h-10 w-auto sm:h-11 lg:h-10 xl:h-11"
+      />
+    </a>
+
+    <nav aria-label={t.a11y.mainNav} class="hidden lg:block">
+      <ul class="flex items-center gap-0.5">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.section}
+                {...currentAttrs(item.section)}
+                class="relative rounded-xs px-2.5 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink/80 transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-navy-800/40 after:transition-transform hover:text-navy-800 hover:after:scale-x-100 data-[active=true]:text-navy-800 data-[active=true]:after:h-0.5 data-[active=true]:after:scale-x-100 data-[active=true]:after:bg-rose-500 forced-colors:data-[active=true]:underline forced-colors:data-[active=true]:decoration-2 forced-colors:data-[active=true]:underline-offset-8 xl:px-3 xl:after:inset-x-3"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.phone.href}
+        class="btn btn-secondary hidden min-h-11 px-4 xl:inline-flex"
+        aria-label={`${t.a11y.callUs}: ${site.phone.display}`}
+      >
+        <Phone size={16} aria-hidden="true" class="text-rose-600" />
+        <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
+      </a>
+      <a
+        href={site.phone.href}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-line-strong text-rose-600 transition-colors hover:border-navy-800 xl:hidden"
+        aria-label={`${t.a11y.callUs}: ${site.phone.display}`}
+      >
+        <Phone size={19} aria-hidden="true" />
+      </a>
+
+      <div class="hidden lg:block">
+        <LanguageSwitcher lang={lang} path={path} />
+      </div>
+
+      <button
+        type="button"
+        data-menu-toggle
+        data-js-only
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xs text-navy-800 transition-colors hover:bg-cream-100 lg:hidden"
+      >
+        <span class="sr-only" data-label-open>{t.a11y.openMenu}</span>
+        <span class="sr-only hidden" data-label-close>{t.a11y.closeMenu}</span>
+        <Menu size={24} aria-hidden="true" data-icon-open />
+        <X size={24} aria-hidden="true" data-icon-close class="hidden" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    hidden
+    class="h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden"
+  >
+    <nav aria-label={t.a11y.mainNav} class="container-page py-4">
+      <ul class="flex flex-col">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.section}
+                {...currentAttrs(item.section)}
+                class="flex items-center gap-3 rounded-xs border-b border-line px-1 py-3.5 text-lg font-medium text-ink transition-colors hover:text-navy-800 data-[active=true]:text-rose-700 forced-colors:data-[active=true]:underline forced-colors:data-[active=true]:underline-offset-4"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-6">
+        {/* Dreisprachige Überschrift: Jedes Wort in seiner Sprache auszeichnen (Aussprache im Screenreader) */}
+        <p class="px-1 text-sm font-medium text-muted">
+          <span lang="de">Sprache</span> / <span lang="en">Language</span> / <span lang="tr">Dil</span>
+        </p>
+        <ul class="mt-3 flex gap-2 px-1">
+          {
+            langs.map((l) => (
+              <li>
+                <a
+                  href={localizePath(path, l)}
+                  hreflang={l}
+                  lang={l}
+                  aria-current={l === lang ? 'true' : undefined}
+                  aria-label={`${languages[l].short} – ${languages[l].name}`}
+                  class:list={[
+                    'inline-flex h-11 min-w-14 items-center justify-center rounded-xs border px-4 text-sm font-semibold tracking-[0.12em] transition-colors',
+                    l === lang
+                      ? 'border-navy-800 bg-navy-800 text-white forced-colors:underline forced-colors:decoration-2 forced-colors:underline-offset-4'
+                      : 'border-line-strong text-ink hover:border-navy-800',
+                  ]}
+                >
+                  {languages[l].short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <a href={site.phone.href} class="btn btn-primary mt-6 w-full" aria-label={`${t.a11y.callUs}: ${site.phone.display}`}>
+        <Phone size={17} aria-hidden="true" />
+        <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../scripts/header';
+</script>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .herz { stroke: #e8125f; }
+    .haus { stroke: #2a2580; }
+    .mitte { fill: #e8125f; }
+    @media (prefers-color-scheme: dark) {
+      .herz { stroke: #ff4f8b; }
+      .haus { stroke: #c9c6ff; }
+      .mitte { fill: #ff4f8b; }
+    }
+  </style>
+  <!-- Herz-Kontur, unten offen: die Enden verschwinden hinter den Hauswänden (wie im Logo) -->
+  <path class="herz" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"
+        d="M16.5 37.7 L9.33 27.43 A13 13 0 1 1 32 15 A13 13 0 1 1 54.67 27.43 L47.5 37.7"/>
+  <!-- Haus: Dach und Wände -->
+  <path class="haus" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"
+        d="M10.5 36.5 L32 21 L53.5 36.5 M16.5 32.2 V56 M47.5 32.2 V56"/>
+  <!-- kleines Herz im Haus -->
+  <path class="mitte" d="M32 52 C27 48 24.5 45.5 24.5 42.5 C24.5 40 26.5 38.5 28.5 38.5 C30 38.5 31.3 39.3 32 40.6 C32.7 39.3 34 38.5 35.5 38.5 C37.5 38.5 39.5 40 39.5 42.5 C39.5 45.5 37 48 32 52 Z"/>
+</svg>

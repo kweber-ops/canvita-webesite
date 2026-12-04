@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * Rahmen für die deutschsprachigen Rechtstexte (Impressum, Datenschutzerklärung).
+ * Die Texte selbst kommen als einfaches HTML (h2, h3, p, ul, address, a) in den Slot
+ * und werden über ".legal-content" gestaltet.
+ */
+interface Props {
+  /** Dokumenttitel, z. B. "Impressum – Pflegedienst Canvita" */
+  title: string;
+  description: string;
+  /** Pfad der Seite, z. B. "/impressum/" */
+  path: string;
+  eyebrow?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, eyebrow = 'Rechtliches', noindex = false } = Astro.props;
+
+/** Sichtbare Überschrift = Titel ohne den Zusatz „– Pflegedienst Canvita“ */
+const heading = title.split(' – ')[0];
+---
+
+<BaseLayout lang="de" multilingual={false} title={title} description={description} path={path} noindex={noindex}>
+  <section class="border-b border-line bg-cream-100 pt-32 pb-12 sm:pt-36 lg:pt-40 lg:pb-14">
+    <header class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="heading-lg mt-5">{heading}</h1>
+      </div>
+    </header>
+  </section>
+  <section class="bg-cream-50 py-12 sm:py-14 lg:py-16">
+    <div class="container-page">
+      <div class="legal-content card mx-auto max-w-3xl px-5 py-6 sm:p-10">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .legal-content {
+    overflow-wrap: break-word;
+  }
+
+  .legal-content h2 {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--color-ink);
+  }
+
+  .legal-content h3 {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .legal-content h2 + h3 {
+    margin-top: 1rem;
+  }
+
+  .legal-content p,
+  .legal-content ul,
+  .legal-content address {
+    margin-top: 0.75rem;
+  }
+
+  .legal-content > :first-child,
+  .legal-content h2:first-of-type {
+    margin-top: 0;
+  }
+
+  .legal-content ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .legal-content li {
+    margin-top: 0.25rem;
+  }
+
+  .legal-content li::marker {
+    color: var(--color-rose-600);
+  }
+
+  .legal-content a {
+    font-weight: 500;
+    color: var(--color-navy-700);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-navy-700) 35%, transparent);
+    text-underline-offset: 4px;
+    transition:
+      color 0.2s ease-out,
+      text-decoration-color 0.2s ease-out;
+  }
+
+  .legal-content a:hover {
+    color: var(--color-rose-700);
+    text-decoration-color: currentColor;
+  }
+
+  .legal-content address {
+    font-style: normal;
+  }
+</style>

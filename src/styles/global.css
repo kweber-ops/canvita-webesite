@@ -1,0 +1,498 @@
+@import 'tailwindcss';
+
+/*
+ * Design-Tokens – Farben aus dem Canvita-Logo, klassisch-ruhig eingesetzt
+ * Navy  = Haus im Logo  → Text, Struktur, Buttons (Vertrauen, Professionalität)
+ * Rosé  = Herz im Logo  → nur als Akzent: Pflegekreuz, Herzschlag, Kursivwort, feine Linien (Nähe)
+ * Elfenbein/Weiß        → ruhige Flächen
+ * Formen: fast eckig, Haarlinien statt Schatten.
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Garamond, Georgia, serif;
+
+  --color-navy-50: #f4f3fb;
+  --color-navy-100: #e7e6f6;
+  --color-navy-200: #d0cdee;
+  --color-navy-300: #aca7de;
+  --color-navy-400: #827cc9;
+  --color-navy-500: #5d56b3;
+  --color-navy-600: #46409c;
+  --color-navy-700: #2a2580;
+  --color-navy-800: #221e68;
+  --color-navy-900: #1a1750;
+  --color-navy-950: #110f36;
+
+  --color-rose-50: #fff1f5;
+  --color-rose-100: #ffe2eb;
+  --color-rose-200: #ffc7d8;
+  --color-rose-300: #ff9ab8;
+  --color-rose-400: #f9578a;
+  --color-rose-500: #e8125f;
+  --color-rose-600: #cf0d53;
+  --color-rose-700: #b80c4b;
+  --color-rose-800: #940d40;
+  --color-rose-900: #7b0f39;
+
+  --color-cream-50: #fefcf9;
+  --color-cream-100: #fbf8f3;
+  --color-cream-200: #f5efe5;
+  --color-cream-300: #ebe0cf;
+
+  --color-ink: #1b1a36;
+  --color-muted: #55536b;
+
+  /* Haarlinien */
+  --color-line: rgb(29 27 58 / 0.12);
+  --color-line-strong: rgb(29 27 58 / 0.24);
+
+  --shadow-soft: 0 1px 2px rgb(29 27 58 / 0.04), 0 10px 28px -14px rgb(29 27 58 / 0.2);
+  --shadow-lift: 0 30px 70px -30px rgb(17 15 54 / 0.5);
+}
+
+/* Herzschlag – Keyframes 1:1 nach „Heartbeat Effect Button“ (21st.dev, shadcnspace) */
+@keyframes heartbeat {
+  0% {
+    box-shadow: 0 0 0 0 var(--heartbeat-color, rgb(232 18 95 / 0.5));
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--heartbeat-ring, 7px) transparent;
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
+
+/*
+ * Dieselbe Bewegung für das Kreuz (SVG): Größe pulsiert wie oben, der Ring ist die Kontur des Pfads.
+ * Eine Kontur statt zwei Schatten – so entstehen an den Innenecken keine dunkleren Überlagerungen.
+ */
+@keyframes heartbeat-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes heartbeat-stroke {
+  0% {
+    stroke: var(--heartbeat-color, rgb(232 18 95 / 0.5));
+    stroke-width: 0;
+  }
+  50% {
+    stroke: transparent;
+    stroke-width: calc(var(--heartbeat-ring, 7px) * 2);
+  }
+  100% {
+    stroke: transparent;
+    stroke-width: 0;
+  }
+}
+
+/* Nur bei ausreichend hohen Fenstern, z. B. für das mitlaufende Kontaktformular: lg:tall:sticky */
+@custom-variant tall (@media (min-height: 60rem));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /*
+     * Fixierter Header (72 px, ab lg 80 px): Sprungziele und per Tastatur fokussierte Elemente landen
+     * mit etwas Luft darunter statt dahinter (WCAG 2.4.11) – auch beim Zurück-Tabben.
+     */
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* Cormorant hat standardmäßig Mediävalziffern – für Telefonnummern & Co. gleich hohe Ziffern */
+    font-variant-numeric: lining-nums;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-[1.0625rem] leading-relaxed text-muted antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Ganze Sektionen schließen beim Springen bündig an den Header an (Höhe + Haarlinie). Sonst blitzt
+   * über der Sektion ein Streifen der vorherigen auf, z. B. ein Navy-Band über „Kontakt“.
+   */
+  main > section[id] {
+    scroll-margin-top: calc(4.5rem + 1px - 6rem);
+  }
+
+  @media (min-width: 64rem) {
+    main > section[id] {
+      scroll-margin-top: calc(5rem + 1px - 6rem);
+    }
+  }
+
+  ::selection {
+    @apply bg-rose-100 text-navy-900;
+  }
+
+  :focus-visible {
+    @apply rounded-xs outline-2 outline-offset-2 outline-navy-700;
+  }
+
+  /* Lange deutsche Wörter in Überschriften auf schmalen Bildschirmen trennen statt überlaufen */
+  @media (max-width: 639.98px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+      overflow-wrap: break-word;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Label über Überschriften: kleine Versalien mit Haarlinie (zentriert: Linie links und rechts) */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.8125rem] leading-tight font-semibold tracking-[0.2em] text-navy-700 uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow-center::after {
+    content: '';
+    @apply h-px w-8 shrink-0 bg-rose-500;
+  }
+
+  /* Auf dem Handy bricht das zentrierte Label oft um – die Linien stünden dann lose am Rand */
+  @media (max-width: 639.98px) {
+    .eyebrow-center::before,
+    .eyebrow-center::after {
+      display: none;
+    }
+  }
+
+  .heading-xl {
+    @apply font-display text-[2.9rem] leading-[1.08] font-semibold tracking-[-0.01em] sm:text-[3.6rem] lg:text-[4.6rem];
+  }
+
+  .heading-lg {
+    @apply font-display text-[2.4rem] leading-[1.1] font-semibold tracking-[-0.01em] sm:text-[3.1rem];
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted sm:text-xl;
+  }
+
+  /* Pflegekreuz (gleichschenklig) als kleines Zeichen – Größe über h-/w-Klassen, Farbe über text-* */
+  .care-cross {
+    display: inline-block;
+    flex-shrink: 0;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 32% no-repeat,
+      linear-gradient(currentColor, currentColor) center / 32% 100% no-repeat;
+  }
+
+  /* Ornament: Haarlinie – Pflegekreuz – Haarlinie */
+  .ornament {
+    @apply flex items-center justify-center gap-4 text-rose-500;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px w-14 bg-current opacity-45;
+  }
+
+  /*
+   * Buttons: immer "btn" + Variante, z. B. class="btn btn-primary"
+   * Der transparente Rahmen wird im Kontrastmodus (Windows) sichtbar – sonst wären gefüllte Buttons nur Text.
+   */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xs border border-transparent px-7 py-3 text-center text-sm leading-tight font-semibold tracking-[0.12em] uppercase transition-colors duration-200 select-none focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .btn-primary,
+  .btn-navy {
+    @apply bg-navy-800 text-white hover:bg-navy-950;
+  }
+
+  .btn-secondary {
+    @apply border border-navy-800/35 bg-white/70 text-navy-900 hover:border-navy-800 hover:bg-white;
+  }
+
+  /* Kleiner Textlink in Versalien, z. B. „Details ansehen →“ */
+  .link-caps {
+    @apply inline-flex items-center gap-2 text-[0.8125rem] font-semibold tracking-[0.14em] text-navy-800 uppercase transition-colors hover:text-rose-700;
+  }
+
+  .link {
+    @apply font-medium text-navy-700 underline decoration-navy-700/30 underline-offset-4 transition-colors hover:text-rose-700 hover:decoration-rose-600;
+  }
+
+  .card {
+    @apply rounded-sm border border-line bg-white;
+  }
+
+  /* Formulare */
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  /*
+   * Rahmen mit mind. 3:1 Kontrast (WCAG 1.4.11), Platzhalter mit 5:1 (WCAG 1.4.3), Fokus deutlich sichtbar.
+   * outline-hidden statt outline-none: Im Kontrastmodus bleibt so ein Fokusrahmen sichtbar.
+   */
+  .field {
+    @apply block w-full rounded-xs border border-navy-900/50 bg-white px-4 py-3 text-base text-ink transition placeholder:text-muted/85 hover:border-navy-900/75 focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 focus:outline-hidden;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-rose-600 focus:border-rose-600 focus:ring-rose-600/15;
+  }
+
+  .field-error {
+    @apply mt-1.5 hidden text-sm font-medium text-rose-700;
+  }
+
+  .field-error.is-visible {
+    @apply flex items-start gap-1.5;
+  }
+
+  /*
+   * Herzschlag (Keyframes oben) – Farbe, Ringbreite, Dauer und Versatz per CSS-Variable.
+   * Läuft nur, wenn „Bewegung reduzieren“ aus ist; pausiert per Knopf oder außerhalb des Sichtbereichs.
+   */
+  .hero-cross {
+    overflow: visible;
+    --heartbeat-color: rgb(249 87 138 / 0.5);
+  }
+
+  .hero-cross path {
+    fill: var(--color-rose-400);
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .heartbeat {
+      animation: heartbeat var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
+
+    .hero-cross {
+      animation: heartbeat-scale var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
+
+    .hero-cross path {
+      animation: heartbeat-stroke var(--heartbeat-duration, 1.8s) ease-in-out var(--heartbeat-delay, 0s) infinite;
+    }
+  }
+
+  /* Außerhalb des Sichtbereichs: nur pausieren (läuft beim Zurückscrollen nahtlos weiter) */
+  [data-heartbeat-offscreen] :is(.heartbeat, .hero-cross, .hero-cross path) {
+    animation-play-state: paused;
+  }
+
+  /* Per Knopf angehalten: Ruhezustand, damit kein halber Ring stehen bleibt */
+  [data-heartbeat-paused] :is(.heartbeat, .hero-cross, .hero-cross path) {
+    animation: none;
+  }
+
+  /* Logo-Medaillon */
+  .medallion {
+    @apply grid place-items-center rounded-full border border-line bg-white;
+  }
+}
+
+/* Einblend-Animationen – nur aktiv, wenn JavaScript läuft */
+@layer utilities {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Ohne JavaScript: Schalter ausblenden, die nur mit JavaScript funktionieren */
+html:not(.js) [data-js-only] {
+  display: none !important;
+}
+
+/* Druckansicht: alles sichtbar, nichts animiert */
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .heartbeat,
+  .hero-cross,
+  .hero-cross path,
+  [data-heartbeat-toggle] {
+    animation: none !important;
+  }
+
+  [data-heartbeat-toggle] {
+    display: none !important;
+  }
+
+  [data-header] {
+    position: static !important;
+  }
+}
+
+/*
+ * Native Dialoge (Leistungsdetails). Normal scrollt nur die Liste; overflow-y-auto ist die Reserve,
+ * falls Kopf und Fuß allein schon höher sind als das Fenster (z. B. bei 400 % Zoom, WCAG 1.4.10).
+ * Der transparente Rahmen wird im Kontrastmodus sichtbar.
+ */
+dialog.service-dialog {
+  @apply m-auto max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-y-auto overscroll-contain rounded-sm border border-transparent bg-white p-0 text-muted shadow-lift;
+}
+
+/* Niedrige Fenster (Handy quer, starker Zoom): kompakter Kopf und Fuß, der ganze Dialog scrollt am Stück */
+@media (max-height: 30rem) {
+  dialog.service-dialog {
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  dialog.service-dialog > div {
+    max-height: none;
+  }
+
+  dialog.service-dialog [role='region'] {
+    overflow: visible;
+  }
+
+  dialog.service-dialog > div > header {
+    padding-top: 1rem;
+    padding-bottom: 0.875rem;
+  }
+
+  dialog.service-dialog > div > header h3 {
+    font-size: 1.5rem;
+  }
+
+  dialog.service-dialog > div > footer {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+}
+
+/* Beim Öffnen liegt der Fokus auf dem Dialog selbst – kein Rahmen um das ganze Fenster */
+dialog.service-dialog:focus-visible {
+  outline: none;
+}
+
+dialog.service-dialog::backdrop {
+  background: rgb(17 15 54 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+dialog.service-dialog[open] {
+  animation: dialog-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ohne JavaScript: Dialog als einfaches Overlay über den Anker (#leistung-…) anzeigen */
+html:not(.dialogs-ready) dialog.service-dialog:target {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  height: fit-content;
+  box-shadow:
+    0 0 0 100vmax rgb(17 15 54 / 0.55),
+    var(--shadow-lift);
+}
+
+html:not(.dialogs-ready) [data-dialog-close],
+html.dialogs-ready [data-dialog-close-fallback] {
+  display: none;
+}
+
+/* Seite im Hintergrund nicht mitscrollen, solange ein Dialog oder das Mobilmenü offen ist */
+html:has(dialog.service-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 63.98rem) {
+  html:has(#mobile-menu:not([hidden])) {
+    overflow: hidden;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Leaflet-Karte im Markenlook */
+.canvita-map .leaflet-control-attribution {
+  @apply text-[11px];
+}
+
+.canvita-map .leaflet-bar {
+  @apply rounded-xs;
+}
+
+.canvita-map .leaflet-bar a {
+  @apply text-navy-800;
+}
+
+.canvita-pin {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 6px 8px rgb(17 15 54 / 0.35));
+}

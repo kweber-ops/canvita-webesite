@@ -1,0 +1,82 @@
+---
+import { HandHeart, Stethoscope, Clock3, Users, Coffee, MessagesSquare, ArrowRight } from '@lucide/astro';
+import ServiceDialog from './ServiceDialog.astro';
+import Ornament from './Ornament.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const icons = {
+  grundpflege: HandHeart,
+  behandlungspflege: Stethoscope,
+  erreichbarkeit: Clock3,
+  betreuung: Users,
+  verhinderungspflege: Coffee,
+  beratung: MessagesSquare,
+} as const;
+
+const services = t.services.items.map((item) => ({
+  item,
+  icon: icons[item.id as keyof typeof icons] ?? HandHeart,
+}));
+
+/* Typografische Anführungszeichen je Sprache */
+const quoteMarks: Record<Lang, [string, string]> = { de: ['„', '“'], en: ['“', '”'], tr: ['“', '”'] };
+const [quoteOpen, quoteClose] = quoteMarks[lang];
+---
+
+<section id="services" class="relative bg-white py-20 sm:py-24 lg:py-32">
+  <div class="container-page">
+    {/* Editoriale Leistungsliste: Haarlinie, Linien-Icon, Serifentitel (Vorlage siehe README, „Gestaltung“) */}
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10" data-reveal>
+      <h2 class="heading-lg lg:col-span-6">{t.services.title}</h2>
+      <p class="lead max-w-xl lg:col-span-5 lg:col-start-8 lg:pb-1.5">{t.services.lead}</p>
+    </div>
+
+    <ul role="list" class="mt-12 grid gap-x-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-14">
+      {
+        services.map(({ item, icon: Icon }, index) => (
+          <li
+            class="group relative flex flex-col border-t border-line-strong pt-8 pb-12 transition-colors duration-300 hover:border-rose-500 has-[a:focus-visible]:border-rose-500 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-8 has-[a:focus-visible]:outline-navy-700 sm:pb-14"
+            data-reveal
+            style={`--reveal-delay: ${(index % 3) * 90}ms`}
+          >
+            <Icon size={30} stroke-width={1.4} aria-hidden="true" class="text-rose-600" />
+            <h3 class="font-display mt-6 text-[1.7rem] leading-tight font-semibold">{item.title}</h3>
+            <p class="mt-3 flex-1">{item.teaser}</p>
+            <a
+              href={`#leistung-${item.id}`}
+              data-dialog-open
+              aria-haspopup="dialog"
+              class="link-caps mt-7 self-start after:absolute after:inset-0 focus-visible:outline-none group-hover:text-rose-700"
+            >
+              {t.services.more}
+              <span class="sr-only">: {item.title}</span>
+              <ArrowRight size={16} aria-hidden="true" class="transition-transform group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Typografische Zitatzeile */}
+    <figure class="mx-auto mt-12 max-w-3xl text-center lg:mt-20" data-reveal>
+      <Ornament />
+      <blockquote class="font-display mt-8 text-[1.75rem] leading-snug font-medium text-navy-900 italic sm:text-[2.15rem]">
+        <p>{quoteOpen}{t.services.quote}{quoteClose}</p>
+      </blockquote>
+      <figcaption class="mt-6 text-[0.95rem] font-medium text-navy-700">— {t.services.quoteAuthor}</figcaption>
+    </figure>
+  </div>
+
+  {services.map(({ item, icon }) => <ServiceDialog lang={lang} item={item} icon={icon} />)}
+</section>
+
+<script>
+  import '../scripts/dialogs';
+</script>
