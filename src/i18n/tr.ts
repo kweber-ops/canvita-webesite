@@ -77,7 +77,7 @@ export const tr: Dictionary = {
           'Tuvalet desteği ve inkontinans bakımı',
           'Yeme ve içmede destek',
           'Ağız ve vücut hijyeni',
-          'Basıyı azaltan yatırma ve pozisyon verme',
+          'Basıyı azaltmak için pozisyon verme',
           'Bağımsızlığı destekleyen aktifleştirici bakım',
           'Doktor ve diğer randevulara refakat',
           'Küçük ev işleri (anlaşmaya göre)',
@@ -87,18 +87,18 @@ export const tr: Dictionary = {
         id: 'behandlungspflege',
         title: 'Tıbbi bakım',
         teaser: 'Diplomalı bakım uzmanlarından tıbbi uygulamalar – güvenli ve profesyonel.',
-        intro: 'Tıbbi uygulamaları evinizde, kurallara uygun şekilde yapıyoruz.',
+        intro: 'Tıbbi uygulamaları evinizde, usulüne uygun şekilde yapıyoruz.',
         points: [
           'İlaçları hazırlama ve verme',
           'Enjeksiyonlar, ör. insülin veya tromboz önleyici',
           'Tansiyon ve kan şekeri ölçümü',
           'Vital bulguların kontrolü',
           'Pansuman ve yara bakımı',
-          'Bası yarasını önleme ve tedavi',
+          'Bası yarası önleme ve tedavisi',
           'Kompresyon çorapları ve bandajları',
           'Stoma, PEG ve port bakımı',
           'Kateter bakımı ve değişimi (doktor talimatıyla)',
-          'Tıbbi gereklilikte cilt bakımı',
+          'Tıbbi gereklilik hâlinde cilt bakımı',
           'Genel durumun gözlemi ve kaydı',
         ],
       },
@@ -109,7 +109,7 @@ export const tr: Dictionary = {
         intro: 'Bakım mesai bitince durmaz – endişeler de durmaz.',
         points: [
           'Acil durumlarda her an ulaşılabilir',
-          'Akşam, gece, hafta sonu ve tatillerde de',
+          'Akşam, gece, hafta sonu ve resmî tatillerde de',
           'Hızlı geri dönüş ve destek',
           'Gerekli adımların zamanında planlanması',
           'Bakım alan kişiler ve yakınları için güven ve rahatlama',
@@ -129,11 +129,11 @@ export const tr: Dictionary = {
       },
       {
         id: 'verhinderungspflege',
-        title: 'Vekâleten bakım (Verhinderungspflege)',
+        title: 'Vekâleten bakım',
         teaser: 'Bakım veren yakınların molaya ihtiyacı olduğunda devreye gireriz.',
-        intro: 'Bakım veren yakınların da nefes almaya ihtiyacı var.',
+        intro: 'Bakım veren yakınların da soluklanmaya ihtiyacı var.',
         points: [
-          'Randevu, iş veya kısa bir mola için yerinizi alırız',
+          'Randevu, ayak işleri veya kısa bir mola için yerinizi alırız',
           'Bakım ve refakat doğrudan evinizde',
           'Alışılmış düzeniniz korunur',
           'Güven ve huzurlu bir ortam',
@@ -145,10 +145,10 @@ export const tr: Dictionary = {
         teaser: 'Evinizde kişisel danışmanlık – § 37 Abs. 3 SGB XI kapsamında da.',
         intro: 'Her bakım durumu kendine özgüdür – anlamak için zaman ayırırız.',
         points: [
-          'Bakım ve destek konusunda kişisel danışmanlık',
+          'Bakım ve destek konusunda kişiye özel danışmanlık',
           'Bakım derecesi (Pflegegrad) ve yardımcı araç başvurularında destek',
           'Organizasyon ve yük hafifletici hizmetlerde destek',
-          'Yasal danışmanlık ziyaretleri (§ 37 Abs. 3 SGB XI)',
+          'Danışmanlık ziyaretleri (§ 37 Abs. 3 SGB XI)',
           'Yakınlarınızla ortak çözümler',
           'Doğrudan evinizde danışmanlık',
         ],
@@ -168,7 +168,7 @@ export const tr: Dictionary = {
       },
       {
         id: 'menschlichkeit',
-        title: 'İnsanlık',
+        title: 'İnsani yaklaşım',
         text: 'Her insana saygı ve değer.',
       },
       {
@@ -184,7 +184,7 @@ export const tr: Dictionary = {
     title: 'Onurlu bir yaşam için değerlerimiz',
     vision: {
       title: 'Vizyonumuz',
-      text: 'Her insanın, alıştığı ortamda onurlu ve bağımsız bir yaşama hakkı vardır – mümkün olduğunca uzun.',
+      text: 'Her insanın, alıştığı ortamda onurlu ve bağımsız bir yaşama hakkı vardır – mümkün olduğunca uzun süre.',
     },
     mission: {
       title: 'Misyonumuz',
@@ -207,7 +207,7 @@ export const tr: Dictionary = {
       title: 'Konum',
       consent:
         'Haritayı göstermek için OpenStreetMap\'ten veri yüklenir. Bu sırada IP adresiniz OpenStreetMap\'e iletilir.',
-      load: 'Haritayı açın',
+      load: 'Haritayı yükleyin',
       loading: 'Harita yükleniyor …',
       error: 'Harita yüklenemedi.',
       markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
@@ -272,7 +272,7 @@ export const tr: Dictionary = {
     cvChoose: 'Dosya seçin',
     cvDrop: 'veya buraya bırakın',
     cvHint: 'PDF, maks. 5 MB',
-    cvRemove: 'Dosyayı silin',
+    cvRemove: 'Dosyayı kaldırın',
     message: 'Mesaj',
     messagePlaceholder: 'Bize kısaca kendinizden bahsedin …',
     submit: 'Başvuruyu gönderin',
@@ -283,7 +283,7 @@ export const tr: Dictionary = {
   thanks: {
     title: 'Teşekkürler!',
     text: 'Mesajınız bize ulaştı. En kısa sürede size dönüş yapacağız.',
-    back: 'Ana sayfaya',
+    back: 'Ana sayfaya dönün',
   },
 
   footer: {
