@@ -1,0 +1,7 @@
+# robots.txt – Pflegedienst Canvita
+User-agent: *
+Allow: /
+# Formular-Vorlage für Netlify Forms (keine Inhaltsseite)
+Disallow: /__forms.html
+
+Sitemap: https://www.pflegecanvita.de/sitemap-index.xml

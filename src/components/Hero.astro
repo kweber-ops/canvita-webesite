@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { Phone, ArrowRight, Pause, Play } from '@lucide/astro';
+import mark from '../assets/brand/canvita-mark.png';
+import Emphasis from './Emphasis.astro';
+import { site } from '../config/site';
+import { sectionHref, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section
+  id="home"
+  data-hero
+  class="relative isolate overflow-hidden border-b border-line bg-cream-100 pt-48 pb-32 sm:pb-36"
+>
+  {/*
+    Dekoration (rein dekorativ, aria-hidden): pulsierendes rosa Pflegekreuz links, Logo-Medaillon rechts
+    etwas tiefer. Ab lg neben der Überschrift, darunter in den oberen Ecken (immer im ersten Bildschirm).
+    Herzschlag: @keyframes heartbeat in global.css. Bewusst rosa und abgerundet – kein Rotkreuz-Emblem.
+  */}
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <svg
+      class="hero-cross absolute top-[5.75rem] left-5 h-10 w-10 sm:top-28 sm:left-8 sm:h-13 sm:w-13 lg:top-[34%] lg:left-[max(1.5rem,calc(50%_-_35rem))] lg:h-12 lg:w-12 xl:left-[max(2rem,calc(50%_-_35rem))] xl:h-28 xl:w-28"
+      viewBox="0 0 30 30"
+      overflow="visible"
+      focusable="false"
+    >
+      <path
+        d="M10.5 2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v8.5H28a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-8.5V28a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8.5H2a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h8.5z"
+      ></path>
+    </svg>
+    <div
+      class="medallion heartbeat absolute top-28 right-5 h-16 w-16 [--heartbeat-color:rgb(232_18_95/0.35)] [--heartbeat-delay:0.3s] sm:top-[7.5rem] sm:right-8 lg:top-[52%] lg:right-[max(1.5rem,calc(50%_-_36rem))] lg:h-24 lg:w-24 xl:right-[max(2rem,calc(50%_-_36rem))] xl:h-40 xl:w-40 xl:[--heartbeat-ring:9px]"
+    >
+      <Image src={mark} alt="" width={240} height={240} loading="eager" class="h-[66%] w-[66%] object-contain" />
+    </div>
+  </div>
+
+  <div class="container-page">
+    <div class="mx-auto max-w-4xl text-center">
+      <p class="eyebrow eyebrow-center">{t.hero.eyebrow}</p>
+
+      <h1 class="heading-xl mt-7">
+        <Emphasis text={t.hero.title} class="font-medium text-rose-600 italic" />
+      </h1>
+
+      <p class="lead mx-auto mt-7 max-w-xl">
+        {t.hero.lead}
+      </p>
+
+      <div class="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <a href={sectionHref('contact', lang)} class="btn btn-primary group">
+          {t.hero.ctaPrimary}
+          <ArrowRight size={17} aria-hidden="true" class="transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a href={site.phone.href} class="btn btn-secondary" aria-label={`${t.a11y.callUs}: ${site.phone.display}`}>
+          <Phone size={17} aria-hidden="true" class="text-rose-600" />
+          <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
+        </a>
+      </div>
+
+      <ul
+        role="list"
+        class="mx-auto mt-14 flex max-w-4xl flex-col items-center gap-2.5 border-t border-line pt-7 text-[0.8125rem] leading-snug font-semibold tracking-[0.16em] text-navy-800 uppercase lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-0 lg:gap-y-3"
+      >
+        {
+          t.hero.badges.map((badge, index) => (
+            <li class="flex items-center">
+              {index > 0 && <span aria-hidden="true" class="care-cross mx-5 hidden h-2 w-2 text-rose-500 lg:inline-block" />}
+              {badge}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  {/*
+    Herzschlag anhalten (WCAG 2.2.2); bei „Bewegung reduzieren“ steht ohnehin alles still.
+    Beschriftung und Tooltip wechseln zwischen „anhalten“ und „fortsetzen“ (wie die Pause-Taste eines Karussells).
+  */}
+  <button
+    type="button"
+    data-heartbeat-toggle
+    data-js-only
+    data-label-pause={t.a11y.pauseAnimation}
+    data-label-resume={t.a11y.resumeAnimation}
+    title={t.a11y.pauseAnimation}
+    class="group absolute bottom-5 left-5 grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white/80 text-navy-800 transition-colors hover:border-navy-800 hover:bg-white sm:bottom-8 sm:left-8 motion-reduce:hidden"
+  >
+    <Pause size={15} aria-hidden="true" class="group-data-paused:hidden" />
+    <Play size={15} aria-hidden="true" class="hidden translate-x-px group-data-paused:block" />
+    <span class="sr-only" data-heartbeat-label>{t.a11y.pauseAnimation}</span>
+  </button>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+
+  if (hero) {
+    // Knopf: Herzschlag anhalten / fortsetzen (Ruhezustand statt eingefrorenem Ring)
+    const toggle = hero.querySelector<HTMLButtonElement>('[data-heartbeat-toggle]');
+    const label = toggle?.querySelector<HTMLElement>('[data-heartbeat-label]');
+    toggle?.addEventListener('click', () => {
+      const paused = !hero.hasAttribute('data-heartbeat-paused');
+      hero.toggleAttribute('data-heartbeat-paused', paused);
+      toggle.toggleAttribute('data-paused', paused);
+      const text = (paused ? toggle.dataset.labelResume : toggle.dataset.labelPause) ?? '';
+      toggle.title = text;
+      if (label) label.textContent = text;
+    });
+
+    // Außerhalb des Sichtbereichs pausieren (spart Akku/CPU). Der letzte Eintrag ist der aktuelle Stand.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        hero.toggleAttribute('data-heartbeat-offscreen', !entry?.isIntersecting);
+      }).observe(hero);
+    }
+  }
+</script>

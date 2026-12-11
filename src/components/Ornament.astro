@@ -1,0 +1,14 @@
+---
+/**
+ * Klassisches Trennornament: Haarlinie – kleines Pflegekreuz – Haarlinie (rein dekorativ).
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['ornament', className]} aria-hidden="true">
+  <span class="care-cross h-2.5 w-2.5"></span>
+</div>

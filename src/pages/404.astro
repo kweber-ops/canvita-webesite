@@ -1,0 +1,38 @@
+---
+import { House, Phone } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ornament from '../components/Ornament.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  lang="de"
+  title="Seite nicht gefunden – Pflegedienst Canvita"
+  description="Diese Seite gibt es leider nicht (mehr)."
+  path="/404/"
+  multilingual={false}
+  noindex
+>
+  <section class="bg-cream-100 pt-36 pb-24 lg:pt-44 lg:pb-32">
+    <div class="container-page">
+      <div class="mx-auto max-w-xl text-center">
+        <p class="font-display text-[6rem] leading-none font-semibold text-rose-600 italic">404</p>
+        <h1 class="heading-lg mt-6">Diese Seite gibt es leider nicht.</h1>
+        <p class="lead mt-5">Vielleicht hat sich die Adresse geändert. Wir helfen Ihnen gern weiter.</p>
+        <Ornament class="mt-9" />
+        <p class="mt-8 text-sm" lang="en">Page not found – <a href="/en/" class="link">go to the English homepage</a>.</p>
+        <p class="mt-1 text-sm" lang="tr">Sayfa bulunamadı – <a href="/tr/" class="link">Türkçe ana sayfaya gidin</a>.</p>
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/" class="btn btn-primary">
+            <House size={17} aria-hidden="true" />
+            Zur Startseite
+          </a>
+          <a href={site.phone.href} class="btn btn-secondary" aria-label={`Jetzt anrufen: ${site.phone.display}`}>
+            <Phone size={17} aria-hidden="true" class="text-rose-600" />
+            <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

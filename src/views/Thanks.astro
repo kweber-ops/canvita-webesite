@@ -1,0 +1,40 @@
+---
+import { CircleCheckBig, ArrowLeft, Phone } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ornament from '../components/Ornament.astro';
+import { site } from '../config/site';
+import { localizePath, useTranslations, type Lang } from '../i18n/utils';
+
+/** Bestätigung nach dem Absenden ohne JavaScript (Netlify leitet hierher weiter). */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.meta.thanks.title} description={t.meta.thanks.description} path="/danke/" noindex>
+  <section class="bg-cream-100 pt-36 pb-24 lg:pt-44 lg:pb-32">
+    <div class="container-page">
+      <div class="mx-auto max-w-xl text-center">
+        <span class="medallion mx-auto h-20 w-20 text-rose-600">
+          <CircleCheckBig size={34} stroke-width={1.4} aria-hidden="true" />
+        </span>
+        <h1 class="heading-xl mt-8">{t.thanks.title}</h1>
+        <p class="lead mt-6">{t.thanks.text}</p>
+        <Ornament class="mt-10" />
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={localizePath('/', lang)} class="btn btn-primary">
+            <ArrowLeft size={17} aria-hidden="true" />
+            {t.thanks.back}
+          </a>
+          <a href={site.phone.href} class="btn btn-secondary" aria-label={`${t.a11y.callUs}: ${site.phone.display}`}>
+            <Phone size={17} aria-hidden="true" class="text-rose-600" />
+            <span class="tracking-[0.08em] whitespace-nowrap">{site.phone.display}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

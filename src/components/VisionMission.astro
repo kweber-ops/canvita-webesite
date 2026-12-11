@@ -1,0 +1,44 @@
+---
+import { Eye, Target } from '@lucide/astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const statements = [
+  { ...t.vision.vision, icon: Eye },
+  { ...t.vision.mission, icon: Target },
+];
+---
+
+<section id="vision-mission" class="bg-navy-800 py-20 text-navy-100 sm:py-24 lg:py-32">
+  <div class="container-page">
+    <h2 class="heading-lg max-w-2xl text-white" data-reveal>{t.vision.title}</h2>
+
+    <div class="mt-12 grid border-t border-white/20 md:grid-cols-2 lg:mt-16">
+      {
+        statements.map((statement, index) => (
+          <article
+            class:list={[
+              index === 0
+                ? 'pt-9 pb-10 md:pr-10 md:pb-0 lg:pt-11 lg:pr-16'
+                : 'border-t border-white/20 pt-10 md:border-t-0 md:border-l md:pt-9 md:pl-10 lg:pt-11 lg:pl-16',
+            ]}
+            data-reveal
+            style={`--reveal-delay: ${index * 110}ms`}
+          >
+            <div class="flex items-center gap-3 text-rose-200">
+              <statement.icon size={20} stroke-width={1.5} aria-hidden="true" />
+              <h3 class="text-[0.8125rem] leading-tight font-semibold tracking-[0.2em] text-rose-200 uppercase">{statement.title}</h3>
+            </div>
+            <p class="font-display mt-6 text-[1.6rem] leading-snug font-medium text-white sm:text-[1.9rem]">{statement.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

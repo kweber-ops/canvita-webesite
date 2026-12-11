@@ -1,0 +1,38 @@
+---
+import { Send, LoaderCircle, CircleAlert } from '@lucide/astro';
+import { site } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+/** Pflichtfeld-Hinweis, Absende-Button und Fehlermeldung beim Versand. */
+interface Props {
+  lang: Lang;
+  submitLabel: string;
+}
+
+const { lang, submitLabel } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <p class="text-sm">{t.form.requiredNote}</p>
+  <button type="submit" class="btn btn-primary w-full sm:w-auto sm:shrink-0" data-submit>
+    <span class="inline-flex items-center gap-2.5" data-submit-idle>
+      <Send size={17} aria-hidden="true" />
+      {submitLabel}
+    </span>
+    <span class="inline-flex items-center gap-2.5" data-submit-busy hidden>
+      <LoaderCircle size={17} aria-hidden="true" class="animate-spin" />
+      {t.form.sending}
+    </span>
+  </button>
+</div>
+
+<div role="alert" data-form-error-region>
+  <div data-form-error hidden class="flex items-start gap-3 rounded-xs border border-rose-200 bg-rose-50 p-4 text-[0.95rem] text-rose-900">
+    <CircleAlert size={20} aria-hidden="true" class="mt-0.5 shrink-0 text-rose-700" />
+    <p>
+      {t.form.errorText}
+      <a href={site.phone.href} class="font-semibold whitespace-nowrap underline underline-offset-4">{site.phone.display}</a>
+    </p>
+  </div>
+</div>

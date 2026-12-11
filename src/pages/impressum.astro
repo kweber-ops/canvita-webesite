@@ -1,0 +1,82 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+
+const { legal, address } = site;
+const directors = new Intl.ListFormat('de', { type: 'conjunction' }).format(legal.managingDirectors);
+---
+
+<LegalPage
+  title={`Impressum – ${site.name}`}
+  description={`Impressum der ${site.legalName} (${site.name}) in ${address.city}: Anbieterangaben, Kontakt, Registereintrag und weitere Pflichtangaben.`}
+  path="/impressum/"
+>
+  {/* Bitte vor Veröffentlichung rechtlich prüfen lassen (z. B. Berufsbezeichnung/Aufsichtsbehörde für Pflegeberufe, Streitbeilegung). */}
+  <h2>Angaben gemäß §&nbsp;5 DDG</h2>
+  <address>
+    {site.legalName}<br />
+    {address.street}<br />
+    {address.zip} {address.city}
+  </address>
+
+  <h2>Vertreten durch die Geschäftsführung</h2>
+  <p>{directors}</p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href={site.phone.href}>{site.phone.display}</a><br />
+    Telefon 2: <a href={site.phone2.href}>{site.phone2.display}</a><br />
+    Fax: {site.fax.display}<br />
+    E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+
+  <h2>Registereintrag</h2>
+  <p>
+    Eintragung im Handelsregister<br />
+    Registergericht: {legal.registerCourt}<br />
+    Registernummer: {legal.registerNumber}
+  </p>
+
+  <h2>Umsatzsteuer-ID</h2>
+  <p>
+    Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27&nbsp;a UStG:<br />
+    {legal.vatId}
+  </p>
+
+  <h2>Institutionskennzeichen (IK)</h2>
+  <p>IK-Nummer: {legal.ikNumber}</p>
+
+  <h2>Bankverbindung</h2>
+  <p>
+    {legal.bank.name}<br />
+    IBAN: {legal.bank.iban}<br />
+    BIC: {legal.bank.bic}
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV</h2>
+  <address>
+    {directors}<br />
+    {site.legalName}<br />
+    {address.street}<br />
+    {address.zip} {address.city}
+  </address>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Die Inhalte dieser Website haben wir mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+    Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für eigene Inhalte sind wir nach den allgemeinen
+    Gesetzen verantwortlich; sobald uns eine konkrete Rechtsverletzung bekannt wird, entfernen wir die betroffenen Inhalte
+    umgehend.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte
+    der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich; zum Zeitpunkt der Verlinkung
+    waren keine Rechtsverstöße erkennbar. Sollten uns Rechtsverletzungen bekannt werden, entfernen wir derartige Links
+    umgehend.
+  </p>
+</LegalPage>

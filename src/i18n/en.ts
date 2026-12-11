@@ -1,0 +1,298 @@
+import type { Dictionary } from './de';
+
+/** Englische Texte – Struktur muss exakt de.ts entsprechen (gleiche Schlüssel, Reihenfolge und Listenlängen). */
+export const en: Dictionary = {
+  meta: {
+    htmlLang: 'en',
+    ogLocale: 'en_GB',
+    home: {
+      title: 'Pflegedienst Canvita – Home care with heart in Krefeld',
+      description:
+        'Home care service in Krefeld: personal care, medical care, respite care and advice – compassionate, reliable and on call 24/7.',
+    },
+    career: {
+      title: 'Careers – Pflegedienst Canvita in Krefeld',
+      description:
+        'Join our care team in Krefeld. Apply online as a nurse or care assistant, or in housekeeping or administration.',
+    },
+    thanks: {
+      title: 'Thank you – Pflegedienst Canvita',
+      description: 'We have received your message.',
+    },
+  },
+
+  a11y: {
+    skipToContent: 'Skip to content',
+    homeLink: 'Pflegedienst Canvita – home page',
+    mainNav: 'Main navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    chooseLanguage: 'Choose language',
+    close: 'Close',
+    callUs: 'Call now',
+    external: 'opens in a new tab',
+    required: 'required',
+    pauseAnimation: 'Pause animation',
+    resumeAnimation: 'Resume animation',
+  },
+
+  nav: {
+    home: 'Home',
+    services: 'Services',
+    about: 'About us',
+    vision: 'Vision & mission',
+    contact: 'Contact',
+    career: 'Careers',
+  },
+
+  hero: {
+    eyebrow: 'Home care service in Krefeld',
+    /** Text zwischen *Sternchen* wird farbig hervorgehoben. */
+    title: 'Professional care & support for *your loved ones*',
+    lead: 'Well looked after at home – compassionate, reliable and personal.',
+    ctaPrimary: 'Ask for advice',
+    badges: ['On call 24/7', 'Qualified nurses', 'Advice in your home'],
+    claim: 'Care with heart and trust',
+  },
+
+  services: {
+    title: 'Our services',
+    lead: 'Everything you need to live independently at home.',
+    more: 'View details',
+    dialogCta: 'Ask for advice',
+    dialogCall: 'Call us',
+    quote: 'We take our time, listen and shape care around what each person needs.',
+    quoteAuthor: 'Your Canvita team',
+    items: [
+      {
+        id: 'grundpflege',
+        title: 'Personal care',
+        teaser: 'Help with washing, eating and mobility – respectful and compassionate.',
+        intro: 'We support you day to day – with time, respect and real warmth.',
+        points: [
+          'Washing, showering and bathing',
+          'Help with dressing and undressing',
+          'Mobility and movement',
+          'Toileting and continence care',
+          'Help with eating and drinking',
+          'Oral and personal hygiene',
+          'Repositioning to relieve pressure',
+          'Care that encourages independence',
+          'Going with you to the doctor and other appointments',
+          'Light household help (by arrangement)',
+        ],
+      },
+      {
+        id: 'behandlungspflege',
+        title: 'Medical care',
+        teaser: 'Medical care by qualified nurses – safe and professional.',
+        intro: 'We carry out medical tasks professionally in your own home.',
+        points: [
+          'Preparing and giving medication',
+          'Injections, e.g. insulin or thrombosis prevention',
+          'Blood pressure and blood sugar checks',
+          'Monitoring vital signs',
+          'Dressing changes and wound care',
+          'Pressure ulcer prevention and treatment',
+          'Compression stockings and bandages',
+          'Stoma, PEG and port care',
+          'Catheter care and changes (when prescribed)',
+          'Skin care where medically needed',
+          'Monitoring and recording general health',
+        ],
+      },
+      {
+        id: 'erreichbarkeit',
+        title: '24-hour on-call service',
+        teaser: 'Care has no closing time – we are here for you around the clock.',
+        intro: 'Care does not end after office hours – and neither do worries.',
+        points: [
+          'Emergency contact available at any time',
+          'Evenings, nights, weekends and public holidays too',
+          'Quick response and support',
+          'Prompt organisation of any necessary steps',
+          'Safety and relief for people in care and their families',
+        ],
+      },
+      {
+        id: 'betreuung',
+        title: 'Compan\u00adion\u00adship & daily support',
+        teaser: 'Company, support at appointments and help with shopping – for a better quality of life.',
+        intro: 'A better quality of life through support and time together.',
+        points: [
+          'Everyday support',
+          'Going with you to appointments',
+          'Help with shopping',
+          'Shared activities and conversation',
+        ],
+      },
+      {
+        id: 'verhinderungspflege',
+        title: 'Respite care',
+        teaser: 'We step in when family carers need a break.',
+        intro: 'Family carers need time to breathe too.',
+        points: [
+          'Cover for appointments, errands or a short break',
+          'Care and support right in your home',
+          'Familiar routines are kept',
+          'Safety and a pleasant atmosphere',
+        ],
+      },
+      {
+        id: 'beratung',
+        title: 'Care advice visits',
+        teaser: 'Personal advice at home – including statutory visits under § 37 Abs. 3 SGB XI.',
+        intro: 'Every care situation is unique – we take the time to understand yours.',
+        points: [
+          'Individual advice on care and support',
+          'Help with applications, e.g. for a care level or equipment',
+          'Help with organisation and carer support services',
+          'Statutory advice visits under § 37 Abs. 3 SGB XI',
+          'Solutions found together with your family',
+          'Advice right in your home',
+        ],
+      },
+    ],
+  },
+
+  about: {
+    title: 'Close to you',
+    text: 'Canvita is your home care service in Krefeld. Our qualified team gives people compassionate, reliable support – for a dignified life in their own home.',
+    values: [
+      {
+        id: 'qualitaet',
+        title: 'Quality & expertise',
+        text: 'Qualified nurses and regular training.',
+      },
+      {
+        id: 'menschlichkeit',
+        title: 'Compassion',
+        text: 'Respect and appreciation for every person.',
+      },
+      {
+        id: 'zuverlaessigkeit',
+        title: 'Reliability',
+        text: 'Punctual, consistent and by your side for the long term.',
+      },
+    ],
+  },
+
+  vision: {
+    title: 'What we stand for',
+    vision: {
+      title: 'Our vision',
+      text: 'Everyone has the right to a dignified, independent life in familiar surroundings – for as long as possible.',
+    },
+    mission: {
+      title: 'Our mission',
+      text: 'High-quality, personalised care with heart and expertise – for a better quality of life and real relief for families.',
+    },
+  },
+
+  contact: {
+    title: 'Get in touch',
+    lead: 'We are happy to advise you – personally and with no obligation.',
+    phoneLabel: 'Call us',
+    phoneHint: 'On call 24/7',
+    phone2Label: 'Phone 2',
+    faxLabel: 'Fax',
+    emailLabel: 'Email',
+    addressLabel: 'Address',
+    route: 'Get directions',
+    map: {
+      title: 'Location',
+      consent:
+        'Showing the map loads data from OpenStreetMap. Your IP address is sent to OpenStreetMap.',
+      load: 'Load map',
+      loading: 'Loading map…',
+      error: 'The map could not be loaded.',
+      markerTitle: 'Pflegedienst Canvita, Breite Straße 45, Krefeld',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+    },
+    formTitle: 'Write to us',
+    formIntro: 'We will reply within 24 hours.',
+  },
+
+  form: {
+    name: 'Name',
+    namePlaceholder: 'Your name',
+    email: 'Email',
+    emailPlaceholder: 'name@example.com',
+    phone: 'Phone',
+    phonePlaceholder: 'For call-backs',
+    optional: 'optional',
+    message: 'Your message',
+    messagePlaceholder: 'How can we help you?',
+    privacyBefore: 'I have read the ',
+    privacyLink: 'privacy policy',
+    privacyAfter: ' and agree to the processing of my details.',
+    requiredNote: 'Required fields are marked with *.',
+    submit: 'Send message',
+    sending: 'Sending…',
+    successTitle: 'Thank you!',
+    successText: 'We have received your message. We will reply within 24 hours.',
+    errorText: 'Sorry, your message could not be sent. Please try again or call us:',
+    errors: {
+      required: 'Please fill in this field.',
+      email: 'Please enter a valid email address.',
+      consent: 'Please agree to the privacy policy.',
+      select: 'Please choose a position.',
+      fileMissing: 'Please upload your CV as a PDF.',
+      fileType: 'Please choose a PDF file.',
+      fileSize: 'The file is larger than 5 MB.',
+    },
+  },
+
+  career: {
+    eyebrow: 'We are hiring',
+    title: 'Careers at Canvita',
+    lead: 'Join our team – and help people live with dignity.',
+    formTitle: 'Your application',
+    questions: 'Any questions? Call us:',
+    firstName: 'First name',
+    firstNamePlaceholder: 'Your first name',
+    lastName: 'Surname',
+    lastNamePlaceholder: 'Your surname',
+    phonePlaceholder: '+49 …',
+    position: 'Position',
+    positionPlaceholder: 'Please select…',
+    /** value = Wert in der E-Mail (immer Deutsch), label = Anzeige */
+    positions: [
+      { value: 'Pflegekraft', label: 'Nurse' },
+      { value: 'Pflegehelfer/in', label: 'Care assistant' },
+      { value: 'Pflegedienstleitung', label: 'Nursing manager' },
+      { value: 'Hauswirtschaft', label: 'Housekeeping' },
+      { value: 'Verwaltung', label: 'Administration' },
+      { value: 'Sonstiges', label: 'Other' },
+    ],
+    cv: 'CV (PDF)',
+    cvChoose: 'Choose file',
+    cvDrop: 'or drag it here',
+    cvHint: 'PDF, max. 5 MB',
+    cvRemove: 'Remove file',
+    message: 'Message',
+    messagePlaceholder: 'Tell us a little about yourself…',
+    submit: 'Send application',
+    successTitle: 'Thank you for your application!',
+    successText: 'We have received your documents and will be in touch soon.',
+  },
+
+  thanks: {
+    title: 'Thank you!',
+    text: 'We have received your message. We will get back to you as soon as possible.',
+    back: 'Back to home',
+  },
+
+  footer: {
+    text: 'Your home care service in Krefeld.',
+    quickLinks: 'Quick links',
+    services: 'Services',
+    contact: 'Contact',
+    imprint: 'Legal notice',
+    privacy: 'Privacy policy',
+    germanOnly: ' (in\u00a0German)',
+    rights: 'All rights reserved.',
+    social: 'Follow us',
+  },
+};

@@ -1,0 +1,70 @@
+---
+import { MapPin, Navigation } from '@lucide/astro';
+import { site } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+/**
+ * Standortkarte mit Zwei-Klick-Lösung: OpenStreetMap wird erst nach Klick auf
+ * „Karte laden“ geladen (Datenschutz). Logik: src/scripts/map.ts
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const m = t.contact.map;
+---
+
+<div
+  class="card overflow-hidden"
+  data-map-consent
+  data-lat={site.geo.lat}
+  data-lng={site.geo.lng}
+  data-marker-title={m.markerTitle}
+  data-loading={m.loading}
+  data-error={m.error}
+  data-zoom-in={m.zoomIn}
+  data-zoom-out={m.zoomOut}
+  data-close={t.a11y.close}
+>
+  <div class="relative min-h-80 bg-cream-200 sm:aspect-[16/9] sm:min-h-0 lg:aspect-[16/11]">
+    <div data-map-placeholder class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+      {/* Stilisierte Straßen (rein dekorativ) */}
+      <svg aria-hidden="true" class="absolute inset-0 h-full w-full text-white/80" preserveAspectRatio="none" viewBox="0 0 400 260" fill="none">
+        <path d="M-10 190 C 90 170, 150 120, 230 130 S 360 80, 420 60" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+        <path d="M120 -10 C 130 80, 110 160, 150 280" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+        <path d="M280 -10 C 260 90, 300 170, 290 280" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      </svg>
+      <span class="medallion relative h-14 w-14 text-rose-600">
+        <MapPin size={24} stroke-width={1.6} aria-hidden="true" />
+      </span>
+      <p class="relative max-w-sm text-sm leading-relaxed text-ink/80">{m.consent}</p>
+      <button type="button" data-map-load class="btn btn-navy relative min-h-11 px-5">
+        {m.load}
+      </button>
+      <p data-map-status role="status" class="relative min-h-5 text-sm font-medium text-navy-800"></p>
+    </div>
+    <div data-map hidden class="canvita-map absolute inset-0 z-0" role="region" aria-label={m.title} tabindex="0"></div>
+  </div>
+
+  <div class="flex flex-col gap-2 border-t border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div class="flex items-start gap-3">
+      <MapPin size={19} stroke-width={1.5} aria-hidden="true" class="mt-0.5 shrink-0 text-rose-600" />
+      <address class="text-ink not-italic">
+        <span class="sr-only">{t.contact.addressLabel}: </span>
+        <span class="whitespace-nowrap">{site.address.street},</span>{' '}
+        <span class="whitespace-nowrap">{site.address.zip} {site.address.city}</span>
+      </address>
+    </div>
+    <a href={site.routeUrl} target="_blank" rel="noopener noreferrer" class="link-caps min-h-11 shrink-0 self-start sm:self-auto">
+      <Navigation size={15} stroke-width={1.75} aria-hidden="true" />
+      {t.contact.route}
+      <span class="sr-only">({t.a11y.external})</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  import '../scripts/map';
+</script>

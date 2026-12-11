@@ -1,0 +1,47 @@
+---
+import { Award, HeartHandshake, ShieldCheck } from '@lucide/astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const icons = {
+  qualitaet: Award,
+  menschlichkeit: HeartHandshake,
+  zuverlaessigkeit: ShieldCheck,
+} as const;
+---
+
+<section id="about" class="bg-cream-100 py-20 sm:py-24 lg:py-32">
+  <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5" data-reveal>
+      <h2 class="heading-lg">{t.about.title}</h2>
+      <p class="lead mt-6">{t.about.text}</p>
+    </div>
+
+    <ul role="list" class="border-t border-line-strong lg:col-span-6 lg:col-start-7">
+      {
+        t.about.values.map((value, index) => {
+          const Icon = icons[value.id as keyof typeof icons] ?? Award;
+          return (
+            <li
+              class="flex items-start gap-5 border-b border-line-strong py-7 sm:gap-7 sm:py-8"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
+              <Icon size={28} stroke-width={1.4} aria-hidden="true" class="mt-0.5 shrink-0 text-rose-600" />
+              <div>
+                <h3 class="font-display text-[1.6rem] leading-tight font-semibold">{value.title}</h3>
+                <p class="mt-1.5">{value.text}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

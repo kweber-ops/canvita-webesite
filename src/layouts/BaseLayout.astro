@@ -1,0 +1,85 @@
+---
+import { Font, fontData } from 'astro:assets';
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Sprachneutraler Pfad dieser Seite, z. B. "/" oder "/karriere/bewerbung/" */
+  path: string;
+  /** Gibt es die Seite in allen Sprachen? (sonst kein hreflang, Sprachwechsel führt zur Startseite) */
+  multilingual?: boolean;
+  noindex?: boolean;
+  schema?: boolean;
+}
+
+const { lang, title, description, path, multilingual = true, noindex = false, schema = false } = Astro.props;
+const t = useTranslations(lang);
+
+/*
+ * Nur die wichtigsten Schriftdateien vorladen (lateinischer Zeichensatz):
+ * Cormorant Garamond normal + kursiv (Überschriften) und Inter (Fließtext).
+ * Die Reihenfolge entspricht den Varianten in astro.config.mjs:
+ * Cormorant 0 = latin, 1 = latin-ext, 2 = latin kursiv, 3 = latin-ext kursiv, 4 = türkisch, 5 = türkisch kursiv;
+ * Inter 0 = latin, 1 = latin-ext, 2 = türkisch.
+ * Türkische Seiten laden zusätzlich die kleinen Dateien mit Ğ ğ İ Ş ş vor (je unter 4 KB). Sonst würde der
+ * Browser sie erst nach dem Layout entdecken.
+ * Weitere erweiterte Zeichen (z. B. in Formulareingaben) lädt der Browser bei Bedarf automatisch nach.
+ */
+const cormorant = fontData['--font-cormorant'] ?? [];
+const inter = fontData['--font-inter'] ?? [];
+const preloadFonts = [cormorant[0], cormorant[2], inter[0], ...(lang === 'tr' ? [cormorant[4], cormorant[5], inter[2]] : [])]
+  .map((font) => font?.src.find((src) => src.url.endsWith('.woff2'))?.url)
+  .filter((url): url is string => Boolean(url));
+---
+
+<!doctype html>
+<html lang={t.meta.htmlLang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {preloadFonts.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-cormorant" />
+    <Seo
+      lang={lang}
+      title={title}
+      description={description}
+      path={path}
+      alternates={multilingual}
+      noindex={noindex}
+      schema={schema}
+    />
+    <meta name="theme-color" content="#fbf8f3" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#main"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-xs bg-navy-800 px-5 py-3 font-semibold text-white transition focus:translate-y-0"
+    >
+      {t.a11y.skipToContent}
+    </a>
+    <Header lang={lang} path={multilingual ? path : '/'} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} path={multilingual ? path : '/'} />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>
