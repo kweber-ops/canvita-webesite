@@ -18,12 +18,12 @@ const t = useTranslations(lang);
 const id = `leistung-${item.id}`;
 ---
 
-<dialog id={id} class="service-dialog" aria-labelledby={`${id}-title`} data-service-dialog>
+<dialog id={id} class="service-dialog" aria-labelledby={`${id}-title`} tabindex="-1" data-service-dialog>
   <div class="flex max-h-[inherit] flex-col">
     <header class="relative flex items-start gap-5 border-b border-line bg-cream-100 px-6 pt-7 pb-6 sm:px-9 sm:pt-9 sm:pb-7">
       <Icon size={30} stroke-width={1.4} aria-hidden="true" class="mt-1 hidden shrink-0 text-rose-600 sm:block" />
       <div class="min-w-0">
-        <h3 id={`${id}-title`} class="font-display pr-12 text-[1.75rem] leading-tight font-semibold hyphens-manual sm:text-[2rem]">
+        <h3 id={`${id}-title`} class="font-display pr-12 text-[1.5rem] leading-tight font-semibold hyphens-manual min-[22.5rem]:text-[1.75rem] sm:text-[2rem]">
           {item.title}
         </h3>
         <p class="mt-2">{item.intro}</p>
@@ -66,7 +66,7 @@ const id = `leistung-${item.id}`;
       </ul>
     </div>
 
-    <footer class="flex flex-col-reverse gap-3 border-t border-line bg-white px-6 py-5 sm:flex-row sm:justify-end sm:px-9">
+    <footer class="flex flex-col gap-3 border-t border-line bg-white px-6 py-5 sm:flex-row sm:justify-end sm:px-9">
       <a href={site.phone.href} class="btn btn-secondary" aria-label={`${t.services.dialogCall}: ${site.phone.display}`}>
         <Phone size={17} aria-hidden="true" class="text-rose-600" />
         {t.services.dialogCall}

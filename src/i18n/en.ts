@@ -116,7 +116,7 @@ export const en: Dictionary = {
       },
       {
         id: 'betreuung',
-        title: 'Companionship & daily support',
+        title: 'Compan\u00adion\u00adship & daily support',
         teaser: 'Company, support at appointments and help with shopping – for a better quality of life.',
         intro: 'A better quality of life through support and time together.',
         points: [
@@ -291,7 +291,7 @@ export const en: Dictionary = {
     contact: 'Contact',
     imprint: 'Legal notice',
     privacy: 'Privacy policy',
-    germanOnly: ' (in German)',
+    germanOnly: ' (in\u00a0German)',
     rights: 'All rights reserved.',
     social: 'Follow us',
   },

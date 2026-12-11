@@ -95,7 +95,7 @@ Klassisch-chic und ruhig: Überschriften in **Cormorant Garamond** (Antiqua), Fl
 
 ## Rechtliches – vor dem Go-live
 
-- **Datenschutzerklärung:** ist ein Entwurf und muss rechtlich geprüft werden. Solange in `src/config/site.ts` `privacyDraft: true` steht, zeigt die Seite einen gut sichtbaren Entwurfs-Hinweis und ist für Suchmaschinen gesperrt. Nach der Prüfung auf `false` setzen.
+- **Datenschutzerklärung:** ist ein Entwurf und muss rechtlich geprüft werden. Solange in `src/config/site.ts` `privacyDraft: true` steht, zeigt die Seite einen gut sichtbaren Entwurfs-Hinweis, ist für Suchmaschinen gesperrt und steht nicht in der Sitemap. Nach der Prüfung auf `false` setzen.
 - **Auftragsverarbeitung:** Mit Netlify einen AVV (Data Processing Agreement) abschließen, weil Anfragen und Lebensläufe dort gespeichert werden.
 - **Impressum:** Inhalt stammt von der bisherigen Website. Bitte prüfen lassen, ob für den Pflegedienst weitere Angaben nötig sind (z. B. Berufsbezeichnung, Aufsichtsbehörde).
 - **Übersetzungen:** Englisch und Türkisch sollte jemand mit Muttersprache gegenlesen.

@@ -85,7 +85,7 @@ export const de = {
       },
       {
         id: 'behandlungspflege',
-        title: 'Behandlungs\u00adpflege',
+        title: 'Behand\u00adlungs\u00adpflege',
         teaser: 'Medizinische Versorgung durch examinierte Pflegekräfte – sicher und fachgerecht.',
         intro: 'Medizinische Maßnahmen führen wir fachgerecht bei Ihnen zuhause durch.',
         points: [
@@ -129,7 +129,7 @@ export const de = {
       },
       {
         id: 'verhinderungspflege',
-        title: 'Verhinderungs\u00adpflege',
+        title: 'Verhinde\u00adrungs\u00adpflege',
         teaser: 'Wir springen ein, wenn pflegende Angehörige eine Auszeit brauchen.',
         intro: 'Auch pflegende Angehörige brauchen Zeit zum Durchatmen.',
         points: [

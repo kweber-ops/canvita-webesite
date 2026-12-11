@@ -46,8 +46,10 @@ const navItems = [
       />
     </a>
 
-    <nav aria-label={t.a11y.mainNav} class="hidden lg:block">
-      <ul class="flex items-center gap-0.5">
+    {/* Die Navigation darf schrumpfen und notfalls umbrechen (z. B. bei vergrößerten Textabständen),
+         statt Telefon und Sprachwahl aus dem festen Kopf zu schieben */}
+    <nav aria-label={t.a11y.mainNav} class="hidden min-w-0 lg:block">
+      <ul class="flex flex-wrap items-center justify-center gap-0.5">
         {
           navItems.map((item) => (
             <li>
@@ -55,7 +57,7 @@ const navItems = [
                 href={item.href}
                 data-nav-link={item.section}
                 {...currentAttrs(item.section)}
-                class="relative rounded-xs px-2.5 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink/80 transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-navy-800/40 after:transition-transform hover:text-navy-800 hover:after:scale-x-100 data-[active=true]:text-navy-800 data-[active=true]:after:h-0.5 data-[active=true]:after:scale-x-100 data-[active=true]:after:bg-rose-500 forced-colors:data-[active=true]:underline forced-colors:data-[active=true]:decoration-2 forced-colors:data-[active=true]:underline-offset-8 xl:px-3 xl:after:inset-x-3"
+                class="relative rounded-xs px-2.5 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink/80 transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-navy-800/40 after:transition-transform hover:text-navy-800 hover:after:scale-x-100 data-[active=true]:text-navy-800 data-[active=true]:after:h-0.5 data-[active=true]:after:scale-x-100 data-[active=true]:after:bg-rose-500 forced-colors:after:hidden forced-colors:data-[active=true]:underline forced-colors:data-[active=true]:decoration-2 forced-colors:data-[active=true]:underline-offset-8"
               >
                 {item.label}
               </a>
@@ -65,10 +67,10 @@ const navItems = [
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <a
         href={site.phone.href}
-        class="btn btn-secondary hidden min-h-11 px-4 xl:inline-flex"
+        class="btn btn-secondary hidden min-h-11 px-3.5 xl:inline-flex"
         aria-label={`${t.a11y.callUs}: ${site.phone.display}`}
       >
         <Phone size={16} aria-hidden="true" class="text-rose-600" />

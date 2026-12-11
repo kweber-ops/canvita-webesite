@@ -74,9 +74,35 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-map-consent]'))
         popupAnchor: [0, -48],
       });
 
-      L.marker([lat, lng], { icon, title, alt: title, keyboard: true })
+      const marker = L.marker([lat, lng], { icon, title, alt: title, keyboard: true })
         .addTo(map)
         .bindPopup(`<strong>${title}</strong>`);
+      const markerElement = marker.getElement();
+
+      // Leaflet-Schaltflächen (role="button") reagieren nur auf Enter; Leertaste soll wie bei Buttons auslösen
+      // statt die Seite zu scrollen.
+      container.addEventListener('keydown', (event) => {
+        const target = event.target as HTMLElement;
+        if (event.key !== ' ' || !target.matches('.leaflet-control-zoom a, .leaflet-popup-close-button, .leaflet-marker-icon')) return;
+        event.preventDefault();
+        if (!event.repeat) target.click();
+      });
+      // Esc schließt die Sprechblase auch, solange der Marker den Fokus hat
+      markerElement?.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && marker.isPopupOpen()) {
+          event.stopPropagation();
+          map.closePopup();
+        }
+      });
+      // Nach dem Schließen der Sprechblase Fokus zurück auf den Marker, statt mit dem Schließen-Knopf zu verschwinden
+      // (Leaflet entfernt die Sprechblase erst nach dem Ausblenden; danach läge der Fokus am Seitenanfang)
+      map.on('popupclose', (event) => {
+        const popupElement = event.popup.getElement();
+        const active = document.activeElement;
+        if (!active || active === document.body || popupElement?.contains(active)) {
+          markerElement?.focus({ preventScroll: true });
+        }
+      });
 
       status.textContent = '';
       container.focus({ preventScroll: true });

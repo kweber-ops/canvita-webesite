@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 // Unicode-Bereiche der Schriftdateien (latin, latin-ext, eigene türkische Teilmenge) – Erklärung dort
 import { latin, latinExt, turkish } from './src/config/font-ranges.mjs';
+import { site } from './src/config/site.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,8 +27,11 @@ export default defineConfig({
         // gleiche hreflang-Werte wie im <head> der Seiten (Seo.astro)
         locales: { de: 'de', en: 'en', tr: 'tr' },
       },
-      // Danke-Seiten und 404 gehören nicht in die Sitemap
-      filter: (page) => !/\/danke\/$/.test(page) && !/\/404\/?$/.test(page),
+      // Danke-Seiten, 404 und die Datenschutzerklärung im Entwurf (noindex) gehören nicht in die Sitemap
+      filter: (page) =>
+        !/\/danke\/$/.test(page) &&
+        !/\/404\/?$/.test(page) &&
+        !(site.legal.privacyDraft && /\/datenschutz\/$/.test(page)),
     }),
   ],
   // Schriften werden lokal aus den Fontsource-Paketen ausgeliefert (kein Google-CDN, DSGVO-freundlich)

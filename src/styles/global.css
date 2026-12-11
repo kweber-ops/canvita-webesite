@@ -390,10 +390,11 @@ html:not(.js) [data-js-only] {
 /*
  * Native Dialoge (Leistungsdetails). Normal scrollt nur die Liste; overflow-y-auto ist die Reserve,
  * falls Kopf und Fuß allein schon höher sind als das Fenster (z. B. bei 400 % Zoom, WCAG 1.4.10).
- * Der transparente Rahmen wird im Kontrastmodus sichtbar.
+ * Der transparente Rahmen wird im Kontrastmodus sichtbar. box-content: Die Höhengrenze gilt für den
+ * Inhalt, damit der innere Rahmen (max-h-[inherit]) exakt hineinpasst und der Dialog nicht 2 px scrollt.
  */
 dialog.service-dialog {
-  @apply m-auto max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-y-auto overscroll-contain rounded-sm border border-transparent bg-white p-0 text-muted shadow-lift;
+  @apply m-auto box-content max-h-[min(88vh,52rem)] w-[min(92vw,44rem)] overflow-y-auto overscroll-contain rounded-sm border border-transparent bg-white p-0 text-muted shadow-lift;
 }
 
 /* Niedrige Fenster (Handy quer, starker Zoom): kompakter Kopf und Fuß, der ganze Dialog scrollt am Stück */
@@ -425,9 +426,12 @@ dialog.service-dialog {
   }
 }
 
-/* Beim Öffnen liegt der Fokus auf dem Dialog selbst – kein Rahmen um das ganze Fenster */
+/*
+ * Der Dialog selbst ist kein Tab-Stopp (tabindex="-1"); beim Öffnen setzt dialogs.ts den Fokus auf
+ * „Schließen“. Falls er doch einmal auf dem Fenster liegt, bleibt er sichtbar – als Rahmen innen.
+ */
 dialog.service-dialog:focus-visible {
-  outline: none;
+  outline-offset: -4px;
 }
 
 dialog.service-dialog::backdrop {
@@ -479,6 +483,11 @@ html:has(dialog.service-dialog[open]) {
 }
 
 /* Leaflet-Karte im Markenlook */
+/* Fokusrahmen innen zeichnen – die Karte liegt in einer Karte mit overflow-hidden, außen würde er abgeschnitten */
+.canvita-map:focus-visible {
+  outline-offset: -3px;
+}
+
 .canvita-map .leaflet-control-attribution {
   @apply text-[11px];
 }

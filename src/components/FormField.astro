@@ -42,7 +42,7 @@ const errorId = `${id}-error`;
 <div class={className}>
   <label for={id} class="field-label">
     {label}
-    {required && <span class="text-rose-700" aria-hidden="true"> *</span>}
+    {required && <span class="text-rose-700" aria-hidden="true">&nbsp;*</span>}
     {!required && optionalLabel && <span class="font-normal text-muted"> ({optionalLabel})</span>}
   </label>
   {

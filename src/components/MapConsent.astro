@@ -53,7 +53,7 @@ const m = t.contact.map;
       <MapPin size={19} stroke-width={1.5} aria-hidden="true" class="mt-0.5 shrink-0 text-rose-600" />
       <address class="text-ink not-italic">
         <span class="sr-only">{t.contact.addressLabel}: </span>
-        {site.address.street},{' '}
+        <span class="whitespace-nowrap">{site.address.street},</span>{' '}
         <span class="whitespace-nowrap">{site.address.zip} {site.address.city}</span>
       </address>
     </div>

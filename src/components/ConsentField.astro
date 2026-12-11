@@ -21,6 +21,7 @@ const id = `${formId}-datenschutz`;
       type="checkbox"
       value="ja"
       required
+      aria-invalid="false"
       aria-describedby={`${id}-error`}
       class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-xs accent-navy-700"
     />
@@ -31,7 +32,7 @@ const id = `${formId}-datenschutz`;
         target="_blank"
         rel="noopener"
         class="link">{t.form.privacyLink}{t.footer.germanOnly}<span class="sr-only"> ({t.a11y.external})</span></a
-      >{t.form.privacyAfter}<span class="text-rose-700" aria-hidden="true"> *</span>
+      >{t.form.privacyAfter}<span class="text-rose-700" aria-hidden="true">&nbsp;*</span>
     </label>
   </div>
   <p id={`${id}-error`} class="field-error">

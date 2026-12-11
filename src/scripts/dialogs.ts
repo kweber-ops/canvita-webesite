@@ -13,12 +13,25 @@ if (dialogs.length > 0 && supported) {
   const byHash = (hash: string) => dialogs.find((dialog) => `#${dialog.id}` === hash);
   const pageUrl = (hash: string) => `${location.pathname}${location.search}${hash}`;
 
+  /** Fokus wie beim normalen Öffnen auf „Schließen“, falls er auf dem Fenster selbst oder außerhalb liegt */
+  const focusClose = (dialog: HTMLDialogElement) => {
+    const active = document.activeElement;
+    if (active === dialog || !dialog.contains(active)) {
+      dialog.querySelector<HTMLElement>('[data-dialog-close]')?.focus();
+    }
+  };
+
   const open = (dialog: HTMLDialogElement) => {
     if (dialog.open) return;
     dialogs.forEach((other) => other.open && other.close());
     dialog.showModal();
+    focusClose(dialog);
     history.replaceState(history.state, '', pageUrl(`#${dialog.id}`));
   };
+
+  /** „Details ansehen“-Link der Leistung, zu der dieser Dialog gehört */
+  const openerOf = (dialog: HTMLDialogElement) =>
+    document.querySelector<HTMLElement>(`a[data-dialog-open][href$="#${dialog.id}"]`);
 
   // „Details ansehen“ und alle anderen Links auf #leistung-… dieser Seite (z. B. im Footer)
   document.addEventListener('click', (event) => {
@@ -49,6 +62,10 @@ if (dialogs.length > 0 && supported) {
         return;
       }
       if (location.hash === `#${dialog.id}`) history.replaceState(history.state, '', pageUrl('#services'));
+      // Über einen Direktlink geöffnet, gibt es keinen Auslöser, zu dem der Browser den Fokus zurückgibt:
+      // dann auf „Details ansehen“ der passenden Leistung, damit Tab an dieser Stelle weitergeht.
+      const active = document.activeElement;
+      if (!active || active === document.body || active === dialog) openerOf(dialog)?.focus();
     });
 
     // „Beratung anfragen“: Dialog schließen und zum Kontaktformular scrollen
@@ -68,11 +85,26 @@ if (dialogs.length > 0 && supported) {
 
   const openFromHash = () => {
     const dialog = byHash(location.hash);
-    if (!dialog) return;
+    if (!dialog) return null;
     document.getElementById('services')?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
     open(dialog);
+    return dialog;
   };
 
-  openFromHash();
-  window.addEventListener('hashchange', openFromHash);
+  const initial = openFromHash();
+  if (initial && document.readyState !== 'complete') {
+    // Beim Laden mit #leistung-… fokussiert der Browser kurz vor „load“ noch das Ankerziel, also das Fenster selbst.
+    // Dann den Fokus wie beim normalen Öffnen auf „Schließen“ setzen.
+    const redirect = () => focusClose(initial);
+    initial.addEventListener('focus', redirect);
+    window.addEventListener(
+      'load',
+      () => {
+        if (initial.open) redirect();
+        requestAnimationFrame(() => initial.removeEventListener('focus', redirect));
+      },
+      { once: true },
+    );
+  }
+  window.addEventListener('hashchange', () => openFromHash());
 }

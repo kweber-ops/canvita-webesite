@@ -45,6 +45,18 @@ const heading = title.split(' – ')[0];
     overflow-wrap: break-word;
   }
 
+  /* Lange Komposita („Verbraucherschlichtungsstelle“) auf schmalen Bildschirmen mit Trennstrich umbrechen;
+     erst ab 16 Zeichen, damit kurze Wörter ungetrennt bleiben */
+  @media (max-width: 639.98px) {
+    .legal-content p,
+    .legal-content li,
+    .legal-content address {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 16 6 6;
+    }
+  }
+
   .legal-content h2 {
     margin-top: 2.5rem;
     font-family: var(--font-display);
